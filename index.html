@@ -122,7 +122,7 @@
     <a class="juego" href="pintar.html"><img src="iconos/pintar.png" alt=""><div class="nom">Pintar</div><div class="des">Dibuixa amb el dit y posa seguells</div></a>
     <a class="juego" href="piano.html"><img src="iconos/piano.png" alt=""><div class="nom">Piano</div><div class="des">Toca lliure o apren cançons</div></a>
   </div></div>
-  <div id="version">Versi&oacute;n 6 &middot; 2 de diciembre de 2026</div>
+  <div id="version">Versi&oacute; 6 &middot; 2 de decembre de 2026</div>
 <script src="comun.js"></script>
 <script>
   // En modo app (desde la pantalla de inicio) los enlaces normales abrirían Safari;
@@ -135,8 +135,20 @@
         window.location.href = this.getAttribute('href');
       };
     }
-    var h = new Date().getHours();
-    document.getElementById('hola').innerHTML = h < 12 ? '&iexcl;Bon dia!' : (h < 19 ? '&iexcl;Bona vesprada!' : '&iexcl;Bona nit!');
+   var d = new Date();
+var h = d.getHours();
+var m = d.getMinutes();
+var saludo;
+
+if (h >= 7 && h < 13) {
+    saludo = '¡Bon dia!';
+} else if (h >= 13 && (h < 21 || (h === 21 && m <= 30))) {
+    saludo = '¡Bona vesprada!';
+} else {
+    saludo = '¡Bona nit!';
+}
+
+document.getElementById('hola').innerHTML = saludo;   
     var ac = window.applicationCache;
     if (ac) {
       var b = document.getElementById('bajando');
