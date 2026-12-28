@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Colores">
+<meta name="apple-mobile-web-app-title" content="Colors">
 <link rel="apple-touch-icon" href="iconos/colores.png">
-<title>Sigue los colores</title>
+<title>Segueix els colors</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #zona { position: absolute; }
@@ -20,13 +20,13 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Sigue los colores</div>
+  <div id="titulo">Segueix els colors</div>
   <div id="info"></div>
 </div>
 <div id="zona"></div>
-<div id="centro"><button class="btn" id="empezar">Empezar</button></div>
+<div id="centro"><button class="btn" id="empezar">Comen&ccedil;ar</button></div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
 <script src="comun.js"></script>
@@ -60,7 +60,7 @@
     }
     J.$('centro').style.top = (100 + l + 16) + 'px';
   }
-  function info() { J.$('info').innerHTML = 'Llevas: ' + (escuchando || mostrando ? seq.length - 1 : 0) + ' &nbsp; Récord: ' + record; }
+  function info() { J.$('info').innerHTML = 'Tens: ' + (escuchando || mostrando ? seq.length - 1 : 0) + ' &nbsp; Rècord: ' + record; }
   function prender(k, dur) {
     bs[k].className = 'b b' + k + ' luz';   // se prende y se infla tantito
     J.tono(NOTAS[k], dur / 1000 + 0.05, 'triangle');
@@ -68,13 +68,13 @@
   }
   function mostrar() {
     mostrando = true; escuchando = false;
-    J.$('centro').innerHTML = 'Mira con atención&hellip;';
+    J.$('centro').innerHTML = 'Mira amb atenci&oacute;&hellip;';
     var vel = Math.max(P.minimo, (700 - seq.length * 20) * P.lento), i = 0, r = ronda;
     function sig() {
       if (r !== ronda) return;
       if (i >= seq.length) {
         mostrando = false; escuchando = true; paso = 0;
-        J.$('centro').innerHTML = 'Ahora t&uacute;: repite los colores';
+        J.$('centro').innerHTML = 'Ara tu: repeteix els colors';
         return;
       }
       prender(seq[i], vel * 0.7); i++;
@@ -93,7 +93,7 @@
       escuchando = false;
       if (P.otra && !segunda) {   // Fácil: una oportunidad más con la misma secuencia
         segunda = true; J.tono(220, 0.15);
-        J.$('centro').innerHTML = 'Casi&hellip; te la enseño otra vez';
+        J.$('centro').innerHTML = 'Quasi&hellip; te la ensenye una altra vegada';
         setTimeout(mostrar, 900);
         return;
       }
@@ -103,7 +103,7 @@
       setTimeout(function () {
         if (r !== ronda) return;
         J.triste(); J.animar(zona, 'sacude');
-        J.dialogo('¡Ups!', 'Recordaste <b>' + hechos + '</b> colores seguidos.<br>Tu récord es ' + record + '.', [{ texto: 'Otra vez', accion: empezar }]);
+        J.dialogo('¡Ups!', 'Has recordat <b>' + hechos + '</b> colors seguits.<br>El teu r&egrave;cord &eacute;s '.', [{ texto: 'Una altra vegada', accion: empezar }]);
         J.$('centro').innerHTML = '';
         info();
       }, 400);
@@ -112,7 +112,7 @@
     paso++;
     if (paso === seq.length) {
       escuchando = false;
-      J.$('centro').innerHTML = '¡Muy bien!';
+      J.$('centro').innerHTML = '¡Molt bé!';
       J.animar(J.$('centro'), 'aparece');
       segunda = false;
       // los cuatro botones brincan en círculo
@@ -128,13 +128,13 @@
   J.dificultad('colores', function (n) {
     ronda++; seq = []; escuchando = mostrando = false; segunda = false;
     dif = n; P = NIV[n]; record = datos[claveRecord()] || 0;
-    J.$('centro').innerHTML = '<button class="btn" id="empezar">Empezar</button>';
+    J.$('centro').innerHTML = '<button class="btn" id="empezar">Comen&ccedil;ar</button>';
     J.$('empezar').onclick = empezar;
     info();
   }, {
-    facil: 'Despacio y con una oportunidad más.',
-    normal: 'Se acelera poco a poco.',
-    dificil: 'Los colores pasan rápido.'
+    facil: 'A poc a poc i amb una oportunitat més.',
+    normal: 'S\'accelera poc a poc.',
+    dificil: 'Els colors passen de pressa.'
   });
 })();
 </script>
