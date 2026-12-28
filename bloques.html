@@ -25,8 +25,8 @@
 <div id="barra">
   <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">0 punts</div>
-  <div id="info">Rècord: 0</div>
+  <div id="titulo">0 puntos</div>
+  <div id="info">Record: 0</div>
 </div>
 <div id="tablero"></div>
 <div id="bandeja"></div>
@@ -53,21 +53,20 @@
     [[0,0],[0,1],[0,2],[1,0],[2,0]], [[0,0],[0,1],[0,2],[1,2],[2,2]]
   ];
 
-  // n: tamaño del tablero; formas: qué piezas pueden salir (Fácil sin las largas ni el cuadro de 3×3)
   var CHICAS = [0, 1, 2, 3, 4, 5, 6, 9, 11, 12, 13, 14];
   var NIV = {
     facil: { n: 10, formas: CHICAS },
     normal: { n: 10, formas: null },
     dificil: { n: 8, formas: null }
   };
-  var NV = NIV.normal, CLAVE_N = CLAVE;   // Normal guarda donde siempre; los otros niveles aparte
+  var NV = NIV.normal, CLAVE_N = CLAVE;
   var tablero = J.$('tablero'), bandeja = J.$('bandeja'), arrastre = J.$('arrastre');
-  var celdas = [];     // celdas[f][c] = color o null
-  var blqEls = [];     // elementos de bloque en el tablero
-  var piezas = [];     // [{forma, color, usada}]
+  var celdas = [];
+  var blqEls = [];
+  var piezas = [];
   var puntos = 0, record = 0;
   var tam = 50, bt = 30, tabX = 0, tabY = 0, PAD = 6;
-  var arr = null;      // arrastre activo
+  var arr = null;
 
   function vacio() {
     var g = [];
@@ -96,13 +95,12 @@
   }
 
   function guardar() {
-    if (!celdas.length) return;   // todavía no se elige el nivel
+    if (!celdas.length) return;
     J.guardar(CLAVE_N, { celdas: celdas, piezas: piezas, puntos: puntos, record: record });
   }
 
-  // ---------- dibujo ----------
   function maquetar() {
-    if (!celdas.length) return;   // todavía no se elige el nivel
+    if (!celdas.length) return;
     var w = window.innerWidth, h = window.innerHeight - 80;
     var horizontal = w > h;
     var lado;
@@ -199,13 +197,11 @@
     }
   }
 
-  // ---------- jugada ----------
   function quitarPrevia() {
     var ps = tablero.querySelectorAll('.cas.prev');
     for (var i = 0; i < ps.length; i++) ps[i].className = 'cas';
   }
   function destino(x, y) {
-    // x,y = esquina superior izquierda de la pieza arrastrada, en pantalla
     var c = Math.round((x - tabX - PAD) / tam);
     var f = Math.round((y - tabY - PAD) / tam);
     return { f: f, c: c };
@@ -218,12 +214,10 @@
     puntos += forma.length;
     J.tono(330, 0.08, 'triangle');
 
-    // líneas completas
     var filas = [], cols = [], ff, cc, llena;
     for (ff = 0; ff < N; ff++) { llena = true; for (cc = 0; cc < N; cc++) if (!celdas[ff][cc]) { llena = false; break; } if (llena) filas.push(ff); }
     for (cc = 0; cc < N; cc++) { llena = true; for (ff = 0; ff < N; ff++) if (!celdas[ff][cc]) { llena = false; break; } if (llena) cols.push(cc); }
     pintarTablero();
-    // los bloques recién puestos se asientan con un rebote
     for (k = 0; k < blqEls.length; k++) for (var q = 0; q < forma.length; q++)
       if (blqEls[k].f === f + forma[q][0] && blqEls[k].c === c + forma[q][1]) J.animar(blqEls[k], 'rebote', null, q * 25);
     var lineas = filas.length + cols.length;
@@ -240,7 +234,7 @@
       var bl = tablero.querySelectorAll('.blq');
       for (k = 0; k < bl.length; k++) {
         var bx = Math.floor((parseInt(bl[k].style.left, 10) - PAD) / tam), by = Math.floor((parseInt(bl[k].style.top, 10) - PAD) / tam);
-        if (quitar[by * N + bx]) {   // se van en ola, uno tras otro
+        if (quitar[by * N + bx]) {
           bl[k].style.webkitTransitionDelay = bl[k].style.transitionDelay = ((bx + by) * 22) + 'ms';
           bl[k].className = 'blq sale';
         }
@@ -250,7 +244,7 @@
       J.puntos('+' + (lineas * 10 * lineas), pt.x, pt.y - 30);
       puntos += lineas * 10 * lineas;
       J.tono(660, 0.25); setTimeout(function () { J.tono(880, 0.25); }, 120);
-      J.aviso(lineas >= 3 ? '¡Increíble!' : lineas === 2 ? '¡Excelente!' : '¡Muy bien!');
+      J.aviso(lineas >= 3 ? '¡Increïble!' : lineas === 2 ? '¡Excelent!' : '¡Molt bé!');
       setTimeout(pintarTablero, 300 + N * 2 * 22);
     }
     if (puntos > record) record = puntos;
@@ -266,8 +260,8 @@
   function revisarFin() {
     for (var i = 0; i < 3; i++) if (!piezas[i].usada && cabeEnAlgunLado(FORMAS[piezas[i].forma])) return;
     J.tono(220, 0.4);
-    J.dialogo('Ya no caben piezas', 'Hiciste <b>' + puntos + '</b> puntos.' + (puntos >= record && puntos > 0 ? '<br>¡Es tu nuevo récord!' : '<br>Tu récord es ' + record + '.'),
-      [{ texto: 'Jugar otra vez', accion: nuevaPartida }]);
+    J.dialogo('Ja no caben peces', 'Has fet <b>' + puntos + '</b> punts.' + (puntos >= record && puntos > 0 ? '<br>¡És el teu nou rècord!' : '<br>El teu rècord és ' + record + '.'),
+      [{ texto: 'Jugar una altra vegada', accion: nuevaPartida }]);
   }
 
   function nuevaPartida() {
@@ -277,16 +271,14 @@
     pintarTablero(); pintarBandeja(); pintarDatos(); guardar();
     J.animar(tablero, 'entra'); llegan();
   }
-  // las tres piezas nuevas llegan una tras otra con un estirón
   function llegan() { J.escalonar(bandeja.querySelectorAll('.pieza'), 'aparece', 110, 150); }
 
   function pintarDatos() {
-    J.$('titulo').innerHTML = puntos + ' puntos';
-    J.$('info').innerHTML = 'Récord: ' + record;
+    J.$('titulo').innerHTML = puntos + ' punts';
+    J.$('info').innerHTML = 'Rècord: ' + record;
   }
 
-  // ---------- arrastrar ----------
-  var ALZAR = 90; // la pieza va por encima del dedo para que se vea
+  var ALZAR = 90;
   function empezar(x, y, objetivo) {
     var el = objetivo;
     while (el && el !== bandeja && !(el.className && String(el.className).indexOf('hueco') >= 0)) el = el.parentNode;
@@ -342,7 +334,7 @@
     record = (g && g.record) || 0;
     if (primera && g && g.celdas && g.piezas && g.celdas.length === N) {
       celdas = g.celdas; piezas = g.piezas; puntos = g.puntos || 0;
-    } else {   // al cambiar de nivel se empieza de nuevo (el récord se queda)
+    } else {
       celdas = vacio(); piezas = [nuevaPieza(), nuevaPieza(), nuevaPieza()]; puntos = 0;
     }
     primera = false; arr = null;
@@ -350,11 +342,11 @@
     pintarDatos(); guardar();
     setTimeout(revisarFin, 300);
   }, {
-    facil: 'Solo piezas chicas.',
-    normal: 'Tablero de 10 por 10 con todas las piezas.',
-    dificil: 'Tablero chico de 8 por 8.'
+    facil: 'Només peces xicotetes.',
+    normal: 'Tauler de 10 per 10 amb totes les peces.',
+    dificil: 'Tauler xicotet de 8 per 8.'
   });
 })();
 </script>
 </body>
-</html>
+</html>   
