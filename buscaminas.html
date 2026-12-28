@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Minas">
+<meta name="apple-mobile-web-app-title" content="Buscamines">
 <link rel="apple-touch-icon" href="iconos/buscaminas.png">
-<title>Buscaminas</title>
+<title>Buscamines</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #tab { position: absolute; background: #3b2f22; border-radius: 12px; }
@@ -24,13 +24,13 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Buscaminas</div>
+  <div id="titulo">Buscamines</div>
   <div id="info"></div>
 </div>
 <div id="tab"></div>
-<div id="modos"><button class="btn act" id="mAbrir">Abrir casillas</button><button class="btn claro" id="mBandera"><img src="img/bandera.png" alt=""> Poner bandera</button></div>
+<div id="modos"><button class="btn act" id="mAbrir">Obrir caselles</button><button class="btn claro" id="mBandera"><img src="img/bandera.png" alt=""> Posar bandera</button></div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
 <script src="comun.js"></script>
@@ -108,7 +108,7 @@
       }
     }
     antes = abierta.slice(); antesB = bandera.slice();
-    J.$('info').innerHTML = 'Minas: ' + MINAS + ' &nbsp; Banderas: ' + nb;
+    J.$('info').innerHTML = 'Mines: ' + MINAS + ' &nbsp; Banderes: ' + nb;
   }
   function abrir(i) {
     var pila = [i];
@@ -128,7 +128,7 @@
     var k = 0;
     for (i = 0; i < N * N; i++) if (mina[i]) J.animar(els[i], 'salto', null, 200 + (k++) * 60);
     var pc = J.centro(tab); J.chispas(pc.x, pc.y, 12);
-    setTimeout(function () { J.dialogo('¡Lo lograste! 🎉', 'Encontraste todas las minas.', [{ texto: 'Otra vez', accion: otra }]); }, 500);
+    setTimeout(function () { J.dialogo('¡Ho has aconseguit! 🎉', 'Has trobat totes les mines.', [{ texto: 'Una altra vegada', accion: otra }]); }, 500);
   }
   function tocar(i) {
     if (fin) return;
@@ -136,14 +136,14 @@
       if (abierta[i]) return;
       bandera[i] = !bandera[i]; J.tono(700, 0.05); pintar(); return;
     }
-    if (bandera[i]) { J.aviso('Quita la bandera primero'); return; }
+    if (bandera[i]) { J.aviso('Primer treu la bandera'); return; }
     if (abierta[i]) return;
     if (primera) { sembrar(i); primera = false; }
     if (mina[i]) {
       fin = true;
       for (var k = 0; k < N * N; k++) if (mina[k]) abierta[k] = true;
       pintar(i); J.triste(); J.animar(tab, 'sacude');
-      setTimeout(function () { J.dialogo('¡Bum! 💥', 'Era una mina. ¿Otra vez?', [{ texto: 'Otra vez', accion: otra }]); }, 900);
+      setTimeout(function () { J.dialogo('¡Bum! 💥', 'Era una mina. ¿Una altra vegada?', [{ texto: 'Un altra vegada', accion: otra }]); }, 900);
       return;
     }
     abrir(i); J.tono(520, 0.05, 'triangle'); pintar(i); revisar();
@@ -165,9 +165,9 @@
   J.alRedimensionar(maquetar);
   tab.style.display = 'none'; J.$('modos').style.display = 'none';
   J.dificultad('buscaminas', function (n) { dif = n; otra(); }, {
-    facil: 'Tablero chico de 8 por 8 con 8 minas.',
-    normal: 'Tablero de 10 por 10 con 14 minas.',
-    dificil: 'Tablero de 12 por 12 con 22 minas.'
+    facil: 'Tauler xicotet de 8 per 8 amb 8 mines.',
+    normal: 'Tauler de 10 per 10 amb 14 mines.',
+    dificil: 'Tauler de 12 per 12 amb 22 mines.'
   });
 })();
 </script>
