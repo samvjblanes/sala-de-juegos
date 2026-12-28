@@ -1,14 +1,14 @@
-# Sala de juegos
+# Sala de jocs
 
-Juegos ligeros para iPad viejos (Safari de iOS 9). Son 26:
+Jocs lleugers per a iPad vells (Safari de iOS 9). Són 26:
 
-- **Para pensar con calma:** frutas, bloques, mahjong, sudoku, buscaminas, deslizar y laberinto.
-- **Cartas y tablero:** solitario, memorama, damas, reversi, cuatro en línea y gato.
-- **Palabras y números:** sopa de letras, adivina la palabra, ordena las letras, preguntas, cuentas y sigue los colores.
-- **Para moverse:** cortar frutas, brincos, atrapa los topos, rompe ladrillos y globos.
-- **Para relajarse:** pintar y piano.
+- **Per a pensar amb calma:** fruites, blocs, mahjong, sudoku, buscamines, lliscar i laberint.
+- **Cartes i tauler:** solitari, memorama, dames, reversi, quatre en línia i tres en ratlla.
+- **Paraules i números:** sopa de lletres, endevina la paraula, ordena les lletres, preguntes, comptes i segueix els colors.
+- **Per a moure's:** tallar fruites, pegar bots, atrapa els talps, trenca rajoles i globus.
+- **Per a relaxar-se:** pintar i piano.
 
-- Hechos con HTML, CSS y JavaScript ES5. No usan librerías, anuncios ni cuentas.
-- Se instalan como app web: Safari → Compartir → Agregar a pantalla de inicio.
-- Funcionan sin internet (AppCache). Después de cambiar algo, correr `./hacer-manifiesto.sh`.
-- El avance de cada juego y las fotos del memorama se guardan solo en el dispositivo.
+- Fets amb HTML, CSS i JavaScript ES5. No usen llibreries, anuncis ni comptes.
+- S'instal·len com a app web: Safari → Compartir → Agregar a pantalla d'inici.
+- Funcionen sense internet (AppCache). Després de canviar alguna cosa, córrer `./hacer-manifiesto.sh`.
+- L'avanç de cada joc i les fotos del memorama es guarden només en el dispositiu.
