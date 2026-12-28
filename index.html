@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -100,11 +100,11 @@
 
   <div class="seccion"><h2 style="background:#e0a43a">Paraules i n&uacute;meros</h2>
   <div class="lista">
-    <a class="juego" href="sopa.html"><img src="iconos/sopa.png" alt=""><div class="nom">Sopa de lletres</div><div class="des">Fruites, flors, animals y més</div></a>
+    <a class="juego" href="sopa.html"><img src="iconos/sopa.png" alt=""><div class="nom">Sopa de lletres</div><div class="des">Fruites, flors, animals i més</div></a>
     <a class="juego" href="palabra.html"><img src="iconos/palabra.png" alt=""><div class="nom">Endevina la paraula</div><div class="des">Lletra per lletra, sense perdre pètals</div></a>
     <a class="juego" href="ordena.html"><img src="iconos/ordena.png" alt=""><div class="nom">Ordena les lletres</div><div class="des">Arma la paraula del dibuix</div></a>
     <a class="juego" href="preguntas.html"><img src="iconos/preguntas.png" alt=""><div class="nom">Preguntes</div><div class="des">Cultura general de M&eacute;xico i el món</div></a>
-    <a class="juego" href="cuentas.html"><img src="iconos/cuentas.png" alt=""><div class="nom">Comptes</div><div class="des">Sumes, restes y multiplicacions</div></a>
+    <a class="juego" href="cuentas.html"><img src="iconos/cuentas.png" alt=""><div class="nom">Comptes</div><div class="des">Sumes, restes i multiplicacions</div></a>
     <a class="juego" href="colores.html"><img src="iconos/colores.png" alt=""><div class="nom">Segueix els colors</div><div class="des">Recorda l'ordre dels colors</div></a>
   </div></div>
 
@@ -113,13 +113,13 @@
     <a class="juego" href="cortar.html"><img src="iconos/cortar.png" alt=""><div class="nom">Tallar fruites</div><div class="des">Llisca el dit i talla-les</div></a>
     <a class="juego" href="brincos.html"><img src="iconos/brincos.png" alt=""><div class="nom">Botar</div><div class="des">Ajuda la granota a pujar</div></a>
     <a class="juego" href="topos.html"><img src="iconos/topos.png" alt=""><div class="nom">Atrapa als taps</div><div class="des">Toca als que apareixen</div></a>
-    <a class="juego" href="ladrillos.html"><img src="iconos/ladrillos.png" alt=""><div class="nom">Trenca maons</div><div class="des">Que no es caiga la pilota</div></a>
+    <a class="juego" href="ladrillos.html"><img src="iconos/ladrillos.png" alt=""><div class="nom">Trenca rajoles</div><div class="des">Que no es caiga la pilota</div></a>
     <a class="juego" href="globos.html"><img src="iconos/globos.png" alt=""><div class="nom">Globus</div><div class="des">Rebenta'ls amb calma</div></a>
   </div></div>
 
   <div class="seccion"><h2 style="background:#ec8fa8">Per a relaxar-se</h2>
   <div class="lista">
-    <a class="juego" href="pintar.html"><img src="iconos/pintar.png" alt=""><div class="nom">Pintar</div><div class="des">Dibuixa amb el dit y posa seguells</div></a>
+    <a class="juego" href="pintar.html"><img src="iconos/pintar.png" alt=""><div class="nom">Pintar</div><div class="des">Dibuixa amb el dit i posa seguells</div></a>
     <a class="juego" href="piano.html"><img src="iconos/piano.png" alt=""><div class="nom">Piano</div><div class="des">Toca lliure o apren cançons</div></a>
   </div></div>
   <div id="version">Versi&oacute; 6 &middot; 2 de decembre de 2026</div>
@@ -154,7 +154,7 @@ document.getElementById('hola').innerHTML = saludo;
       var b = document.getElementById('bajando');
       ac.addEventListener('downloading', function () { b.style.display = 'block'; }, false);
       ac.addEventListener('progress', function (e) {
-        if (e.total) b.innerHTML = 'Descargando juegos nuevos&hellip; ' + Math.round(e.loaded * 100 / e.total) + '%';
+        if (e.total) b.innerHTML = 'Descarregant jocs nous&hellip; ' + Math.round(e.loaded * 100 / e.total) + '%';
       }, false);
       ac.addEventListener('error', function () { b.style.display = 'none'; }, false);
     }
