@@ -130,14 +130,14 @@ var J = (function () {
     var v = $('volver');
     if (v) {
       v.className = 'btn';
-      v.innerHTML = '<img src="img/ui-inicio.png" alt="">Inicio';
+      v.innerHTML = '<img src="img/ui-inicio.png" alt="">Inici';
       v.onclick = function () { if (alSalir) alSalir(); window.location.href = 'index.html'; };
     }
     var s = $('sonido');
     if (s) {
       var pintar = function () {
         s.className = sonidoOn ? 'btn' : 'btn mudo';
-        s.innerHTML = '<img src="img/' + (sonidoOn ? 'ui-sonido' : 'ui-mudo') + '.png" alt="Sonido">';
+        s.innerHTML = '<img src="img/' + (sonidoOn ? 'ui-sonido' : 'ui-mudo') + '.png" alt="So">';
       };
       pintar();
       s.onclick = function () {
@@ -200,7 +200,7 @@ var J = (function () {
        alElegir de inmediato. En la barra queda un botón para cambiarlo cuando quiera.
      - alElegir se vuelve a llamar cada vez que se cambia el nivel (el juego empieza de nuevo). */
   var NIVELES = ['facil', 'normal', 'dificil'];
-  var NOMBRE_NIVEL = { facil: 'F&aacute;cil', normal: 'Normal', dificil: 'Dif&iacute;cil' };
+  var NOMBRE_NIVEL = { facil: 'Fàcil', normal: 'Normal', dificil: 'Difícil' };
   function nivelGuardado(juego) {
     var n = null;
     try { n = localStorage.getItem('abuela-dif-' + juego); } catch (e) {}
@@ -249,7 +249,7 @@ var J = (function () {
         })(NIVELES[i]);
       }
       if (cambiando) bs.push({ texto: 'Seguir igual', claro: true });
-      dialogo('&iquest;Qu&eacute; tan dif&iacute;cil?', cambiando ? 'Si cambias el nivel, el juego empieza de nuevo.' : 'Lo puedes cambiar cuando quieras con el bot&oacute;n de arriba.', bs);
+      dialogo('&iquest;Que; tan difícil?', cambiando ? 'Si canvies el nivell, el joc comença de nou.' : 'El pots canviar quan vulgues amb el botó; de dalt.', bs);
       // esta ventana es más alta que las demás: se centra según lo que mide de verdad
       var caja = $('caja');
       caja.style.marginTop = -Math.min(Math.round(caja.offsetHeight / 2), Math.round(alto() / 2) - 10) + 'px';
