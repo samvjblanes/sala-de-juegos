@@ -154,10 +154,10 @@
       if (r !== ronda) return;
       if (q === 0) {
         J.chispas(W / 2 - 120, H / 2, 10); J.chispas(W / 2 + 120, H / 2, 10);
-        J.dialogo('¡Has guanyat! 🎉', (porTranque ? 'S\'ha trabat i has sumat menys punts.' : 'T\'has quedat sense fitxes.') + '<br>La compu s\'ha quedat amb ' + otro + ' punts.', [{ texto: 'Un altra ronda', accion: nuevaRonda }]);
+        J.dialogo('¡Has guanyat! 🎉', (porTranque ? 'S\'ha trabat i has sumat menys punts.' : 'T\'has quedat sense fitxes.') + '<br>La compu s\'ha quedat amb ' + otro + ' punts.', [{ texto: 'Otra ronda', accion: nuevaRonda }]);
       } else {
         J.triste();
-        J.dialogo('Ha guanyat la compu', (porTranque ? 'S\'ha trabat i la compu ha sumat menys.' : 'La compu s\'ha quedat sense fitxes.') + '<br>'T\'han quedat ' + suma(0) + ' punts.', [{ texto: 'Un altra ronda', accion: nuevaRonda }]);
+        J.dialogo('Ha guanyat la compu', (porTranque ? 'S\'ha trabat i la compu ha sumat menys.' : 'La compu s\'ha quedat sense fitxes.') + '<br>'T\'han quedat ' + suma(0) + ' punts.', [{ texto: 'Otra ronda', accion: nuevaRonda }]);
       }
     }, 900);
   }
