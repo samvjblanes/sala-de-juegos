@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang=“es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Burbujas">
+<meta name="apple-mobile-web-app-title" content="Bambolles">
 <link rel="apple-touch-icon" href="iconos/burbujas.png">
-<title>Burbujas</title>
+<title>Bambolles</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   body { background: #cfe7f2; }
@@ -18,7 +18,7 @@
 <div id="barra">
   <button id="volver" class="btn claro"></button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Burbujas</div>
+  <div id="titulo">Bambolles</div>
   <div id="info"></div>
 </div>
 <canvas id="lienzo"></canvas>
@@ -100,8 +100,8 @@
   }
 
   function info() {
-    J.$('titulo').innerHTML = 'Burbujas &middot; nivel ' + nivel;
-    J.$('info').innerHTML = 'Puntos: ' + puntos + ' &nbsp; Faltan ' + (P.tiros - fallos) + ' tiros para que baje una fila';
+    J.$('titulo').innerHTML = 'Bambolles &middot; nivell ' + nivel;
+    J.$('info').innerHTML = 'Punts: ' + puntos + ' &nbsp; Falten ' + (P.tiros - fallos) + ' tirades per a que baixe una fila';
   }
 
   function maquetar() {
@@ -210,8 +210,8 @@
       puntos += grupo.length * 10 + sueltas * 20;
       J.puntos('+' + (grupo.length * 10 + sueltas * 20), sx / grupo.length, sy / grupo.length - 20);
       J.tono(660, 0.1); setTimeout(function () { J.tono(880, 0.12); }, 90);
-      if (sueltas >= 3) J.aviso('¡Se cayeron ' + sueltas + '!');
-      else if (grupo.length >= 5) J.aviso('¡Muy bien!');
+      if (sueltas >= 3) J.aviso('Han caigut ' + sueltas + '!');
+      else if (grupo.length >= 5) J.aviso('¡Molt bé!');
     } else {
       fallos++;
       J.tono(330, 0.06);
@@ -225,7 +225,7 @@
   function bajarFila() {
     par = 1 - par;
     filas.unshift(filaNueva(0));
-    J.aviso('Bajó una fila');
+    J.aviso('Ha baixat una fila');
   }
   function revisarFin() {
     if (!filas.length) {
@@ -236,7 +236,7 @@
       var r = ronda;
       setTimeout(function () {
         if (r !== ronda) return;
-        J.dialogo('¡Limpiaste todo! 🎉', 'Hiciste ' + puntos + ' puntos.<br>Vamos al nivel ' + nivel + '.', [{ texto: 'Seguir', accion: empezarNivel }]);
+        J.dialogo('¡Tot net! 🎉', 'Has fet ' + puntos + ' puntos.<br>Anem al nivell ' + nivel + '.', [{ texto: 'Continuar', accion: empezarNivel }]);
       }, 700);
       return;
     }
@@ -246,7 +246,7 @@
       var r2 = ronda;
       setTimeout(function () {
         if (r2 !== ronda) return;
-        J.dialogo('Llegaron hasta abajo', 'Hiciste ' + puntos + ' puntos. ¡Otra vez!', [{ texto: 'Otra vez', accion: empezarNivel }]);
+        J.dialogo('Han arribat fins a baix', 'Has fet ' + puntos + ' puntos. ¡Una altra vegada!', [{ texto: 'Una altra vegada', accion: empezarNivel }]);
       }, 700);
     }
     // si el color que sigue ya no está en el tablero, se cambia
@@ -313,7 +313,7 @@
     // la que sigue (tocarla las cambia)
     ctx.fillStyle = '#3a2a1f'; ctx.font = '600 ' + Math.round(R * 0.6) + 'px "Avenir Next", sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('Sigue', W / 2 + R * 4, tiradorY - R * 1.25);
+    ctx.fillText('Següent', W / 2 + R * 4, tiradorY - R * 1.25);
     burbuja(siguiente, W / 2 + R * 4, tiradorY + R * 0.2, 0.75);
   }
 
@@ -350,9 +350,9 @@
     nivel = g.nivel || 1; record = g.record || 0;
     empezarNivel();
   }, {
-    facil: '3 colores y la fila baja cada 10 tiros.',
-    normal: '4 colores y la fila baja cada 7 tiros.',
-    dificil: '5 colores, más filas y baja cada 5 tiros.'
+    facil: '3 colors i la fila baixa cada 10 tirades.',
+    normal: '4 colors i la fila baixa cada 7 tirades.',
+    dificil: '5 colors, més files i baixa cada 5 tirades.'
   });
 })();
 </script>
