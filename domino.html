@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Domin&oacute;">
+<meta name="apple-mobile-web-app-title" content="Dominó;">
 <link rel="apple-touch-icon" href="iconos/domino.png">
-<title>Domin&oacute;</title>
+<title>Dominó;</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   body { background: #2f6b4f; }
@@ -21,12 +21,12 @@
 <div id="barra">
   <button id="volver" class="btn claro"></button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Domin&oacute;</div>
+  <div id="titulo">Dominó;</div>
   <div id="info"></div>
 </div>
 <canvas id="lienzo"></canvas>
 <div id="estado"></div>
-<div id="botones"><button class="btn naranja" id="robar">Comer del pozo</button><button class="btn naranja" id="pasar">Paso</button></div>
+<div id="botones"><button class="btn naranja" id="robar">Pren fitxa</button><button class="btn naranja" id="pasar">Passe</button></div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
 <script src="comun.js"></script>
@@ -90,7 +90,7 @@
     var quien = -1, cual = -1, m, q, i;
     for (m = 6; m >= 0 && quien < 0; m--) for (q = 0; q < 2; q++) for (i = 0; i < 7; i++) if (manos[q][i][0] === m && manos[q][i][1] === m) { quien = q; cual = i; }
     if (quien < 0) { quien = 0; cual = 0; }
-    J.aviso(quien === 0 ? 'Sales tú con la mula' : 'Sale la compu');
+    J.aviso(quien === 0 ? 'Ixes tu amb la mula' : 'Ix la compu');
     poner(quien, cual, 'der');
     turno = 1 - quien;
     info(); maquetar();
@@ -101,11 +101,11 @@
   function siguienteTurno() {
     if (fin) return;
     botones();
-    if (turno === 1) { pensando = true; estado('La compu está pensando…'); dibujar(); var r = ronda; setTimeout(function () { if (r === ronda) jugarCompu(); }, 1000); }
+    if (turno === 1) { pensando = true; estado('La compu està pensant…'); dibujar(); var r = ronda; setTimeout(function () { if (r === ronda) jugarCompu(); }, 1000); }
     else {
       pensando = false;
       var j = jugables(0);
-      estado(j.length ? 'Tu turno: toca una ficha' : (pozo.length ? 'No tienes ficha: come del pozo' : 'No tienes ficha: di «Paso»'));
+      estado(j.length ? 'El teu turn: toca una fitxa' : (pozo.length ? 'No tens : pren fitxa' : 'No tens fitxa: digues «Passe»'));
       dibujar();
     }
   }
@@ -119,8 +119,8 @@
     if (fin) return;
     var comio = 0, j = jugables(1);
     while (!j.length && pozo.length) { manos[1].push(pozo.pop()); comio++; j = jugables(1); }
-    if (comio) J.aviso('La compu comió ' + comio + (comio === 1 ? ' ficha' : ' fichas'));
-    if (!j.length) { pasadas++; J.aviso('La compu pasa'); pensando = false; var r = ronda; setTimeout(function () { if (r === ronda) pasarTurno(); }, 900); info(); dibujar(); return; }
+    if (comio) J.aviso('La compu ha menjat ' + comio + (comio === 1 ? ' ficha' : ' fitxes'));
+    if (!j.length) { pasadas++; J.aviso('La compu passa'); pensando = false; var r = ronda; setTimeout(function () { if (r === ronda) pasarTurno(); }, 900); info(); dibujar(); return; }
     // prefiere las mulas y las fichas que valen más (para no quedarse con puntos)
     var mejor = j[0], mv = -1e9, lado = null;
     for (var k = 0; k < j.length; k++) {
@@ -154,20 +154,20 @@
       if (r !== ronda) return;
       if (q === 0) {
         J.chispas(W / 2 - 120, H / 2, 10); J.chispas(W / 2 + 120, H / 2, 10);
-        J.dialogo('¡Ganaste! 🎉', (porTranque ? 'Se trancó y sumaste menos puntos.' : 'Te quedaste sin fichas.') + '<br>La compu se quedó con ' + otro + ' puntos.', [{ texto: 'Otra ronda', accion: nuevaRonda }]);
+        J.dialogo('¡Has guanyat! 🎉', (porTranque ? 'S\'ha trabat i has sumat menys punts.' : 'T\'has quedat sense fitxes.') + '<br>La compu s\'ha quedat amb ' + otro + ' punts.', [{ texto: 'Un altra ronda', accion: nuevaRonda }]);
       } else {
         J.triste();
-        J.dialogo('Ganó la compu', (porTranque ? 'Se trancó y la compu sumó menos.' : 'La compu se quedó sin fichas.') + '<br>Te quedaron ' + suma(0) + ' puntos.', [{ texto: 'Otra ronda', accion: nuevaRonda }]);
+        J.dialogo('Ha guanyat la compu', (porTranque ? 'S\'ha trabat i la compu ha sumat menys.' : 'La compu s\'ha quedat sense fitxes.') + '<br>'T\'han quedat ' + suma(0) + ' punts.', [{ texto: 'Un altra ronda', accion: nuevaRonda }]);
       }
     }, 900);
   }
   function tranque() {
     var a = suma(0), b = suma(1);
-    J.aviso('¡Se trancó!');
+    J.aviso('S\'ha trabat!');
     if (a === b) {
       fin = true; botones(); estado('');
       var r = ronda;
-      setTimeout(function () { if (r === ronda) J.dialogo('Empate', 'Se trancó y los dos sumaron ' + a + ' puntos.', [{ texto: 'Otra ronda', accion: nuevaRonda }]); }, 900);
+      setTimeout(function () { if (r === ronda) J.dialogo('Empat', 'S\'ha trabat i els dos han sumat ' + a + ' punts.', [{ texto: 'Otra ronda', accion: nuevaRonda }]); }, 900);
       return;
     }
     terminar(a < b ? 0 : 1, true);
@@ -177,8 +177,8 @@
   function tocarFicha(i) {
     if (fin || turno !== 0 || pensando) return;
     var ls = lados(manos[0][i]);
-    if (!ls.length) { J.tono(220, 0.12); J.aviso('Esa no se puede poner'); return; }
-    if (ls.length === 2) { sel = i; J.tono(600, 0.04); estado('¿De qué lado? Toca el extremo verde'); dibujar(); return; }
+    if (!ls.length) { J.tono(220, 0.12); J.aviso('Esta no es pot posar'); return; }
+    if (ls.length === 2) { sel = i; J.tono(600, 0.04); estado('De quin costat? Toca l\'extrem verd'); dibujar(); return; }
     jugarYo(i, ls[0]);
   }
   function jugarYo(i, lado) {
@@ -200,7 +200,7 @@
     J.$('pasar').style.display = mio && !pozo.length ? 'inline-block' : 'none';
   }
   function estado(t) { J.$('estado').innerHTML = t; }
-  function info() { J.$('info').innerHTML = 'Pozo: ' + pozo.length + ' &nbsp; Rondas: t&uacute; ' + marcador.tu + ', compu ' + marcador.compu; }
+  function info() { J.$('info').innerHTML = 'Pou: ' + pozo.length + ' &nbsp; Rondes: tu ' + marcador.tu + ', compu ' + marcador.compu; }
 
   // ---------- dibujo ----------
   var uMano = 40, uMesa = 30, yMano = 0, yMesa = 0, hMesa = 0, uComp = 18;
@@ -310,7 +310,7 @@
     if (sel >= 0) {
       ctx.fillStyle = '#c8f0c0'; ctx.font = '800 ' + Math.round(Math.max(16, u * 0.5)) + 'px "Avenir Next", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-      if (cajaIzq) ctx.fillText('aquí', cajaIzq[0] + cajaIzq[2] / 2, cajaIzq[1] + 2);
+      if (cajaIzq) ctx.fillText('ací', cajaIzq[0] + cajaIzq[2] / 2, cajaIzq[1] + 2);
       if (cajaDer && cajaDer !== cajaIzq) ctx.fillText('aquí', cajaDer[0] + cajaDer[2] / 2, cajaDer[1] + 2);
     }
   }
@@ -367,9 +367,9 @@
   J.alRedimensionar(maquetar);
   maquetar();
   J.dificultad('domino', function (n) { P = NIV[n]; nuevaRonda(); }, {
-    facil: 'La compu pone cualquier ficha.',
-    normal: 'La compu suelta primero las fichas grandes.',
-    dificil: 'La compu se guarda números para no pasar.'
+    facil: 'La compu posa qualsevol fitxa.',
+    normal: 'La compu solta primer les fitxes grans.',
+    dificil: 'La compu es guarda números per a no passar.'
   });
 })();
 </script>
