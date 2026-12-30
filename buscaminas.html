@@ -143,7 +143,7 @@
       fin = true;
       for (var k = 0; k < N * N; k++) if (mina[k]) abierta[k] = true;
       pintar(i); J.triste(); J.animar(tab, 'sacude');
-      setTimeout(function () { J.dialogo('¡Bum! 💥', 'Era una mina. ¿Una altra vegada?', [{ texto: 'Un altra vegada', accion: otra }]); }, 900);
+      setTimeout(function () { J.dialogo('¡Bum! 💥', 'Era una mina. ¿Una altra vegada?', [{ texto: 'Una altra vegada', accion: otra }]); }, 900);
       return;
     }
     abrir(i); J.tono(520, 0.05, 'triangle'); pintar(i); revisar();
