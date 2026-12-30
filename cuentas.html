@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Cuentas">
+<meta name="apple-mobile-web-app-title" content="Comptes">
 <link rel="apple-touch-icon" href="iconos/cuentas.png">
-<title>Cuentas</title>
+<title>Comptes</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #tipos { position: absolute; left: 0; right: 0; top: 92px; text-align: center; }
@@ -23,16 +23,16 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Cuentas</div>
+  <div id="titulo">Comptes</div>
   <div id="info"></div>
 </div>
 <div id="tipos">
-  <button class="btn claro chico" data-t="suma">Sumas</button>
-  <button class="btn claro chico" data-t="resta">Restas</button>
+  <button class="btn claro chico" data-t="suma">Sumes</button>
+  <button class="btn claro chico" data-t="resta">Restes</button>
   <button class="btn claro chico" data-t="por">Multiplicar</button>
-  <button class="btn claro chico" data-t="mezcla">De todo</button>
+  <button class="btn claro chico" data-t="mezcla">De tot</button>
 </div>
 <div id="cuenta"></div>
 <div id="resps"></div>
@@ -63,7 +63,7 @@
     var bs = resps.childNodes;
     for (var k = 0; k < bs.length; k++) { bs[k].style.width = t + 'px'; bs[k].style.height = Math.floor(t * 0.6) + 'px'; bs[k].style.fontSize = Math.floor(t * 0.32) + 'px'; }
   }
-  function info() { J.$('info').innerHTML = 'Seguidas: ' + R.racha + ' &nbsp; Mejor racha: ' + R.mejor + ' &nbsp; Bien en total: ' + est.bien; }
+  function info() { J.$('info').innerHTML = 'Seguides: ' + R.racha + ' &nbsp; Millor ratxa: ' + R.mejor + ' &nbsp; Total encertades: ' + est.bien; }
   function marcarTipo() {
     var bs = J.$('tipos').getElementsByTagName('button');
     for (var k = 0; k < bs.length; k++) bs[k].className = 'btn chico ' + (bs[k].getAttribute('data-t') === est.tipo ? 'act' : 'claro');
@@ -100,10 +100,10 @@
     if (e.valor === correcta) {
       R.racha++; est.bien++; if (R.racha > R.mejor) R.mejor = R.racha;
       J.tono(660, 0.1, 'triangle'); setTimeout(function () { J.tono(880, 0.12, 'triangle'); }, 90);
-      if (R.racha % 10 === 0) J.aviso('¡' + R.racha + ' seguidas!');
+      if (R.racha % 10 === 0) J.aviso('¡' + R.racha + ' seguides!');
       J.animar(e, 'salto');
       var p = J.centro(e); J.chispas(p.x, p.y, R.racha >= 5 ? 12 : 7);
-      if (R.racha >= 3) J.puntos(R.racha + ' seguidas', p.x, p.y - 40, '#3d5a36');
+      if (R.racha >= 3) J.puntos(R.racha + ' seguides', p.x, p.y - 40, '#3d5a36');
       setTimeout(nueva, 700);
     } else {
       e.className = 'r mal'; R.racha = 0; J.tono(200, 0.2); J.animar(e, 'sacude');
@@ -123,9 +123,9 @@
     if (n === 'normal') R = est; else { est[n] = est[n] || { racha: 0, mejor: 0 }; R = est[n]; }
     nueva();
   }, {
-    facil: 'Números chicos que no crecen tanto.',
-    normal: 'Empieza fácil y crece con la racha.',
-    dificil: 'Números grandes desde el principio.'
+    facil: 'Números xicotets que no creixen tant.',
+    normal: 'Comença fàcil i creix amb la ratxa.',
+    dificil: 'Números grans des del principi.'
   });
 })();
 </script>
