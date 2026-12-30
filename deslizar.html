@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Deslizar">
+<meta name="apple-mobile-web-app-title" content="Lliscar">
 <link rel="apple-touch-icon" href="iconos/deslizar.png">
-<title>Rompecabezas deslizante</title>
+<title>Trencaclosques lliscant</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #tab { position: absolute; background: #3b2f22; border-radius: 16px; }
@@ -24,18 +24,18 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Deslizar</div>
+  <div id="titulo">Lliscar</div>
   <div id="info"></div>
 </div>
 <div id="tab"></div>
-<div id="abajo"><button class="btn claro" id="otro">Elegir otro</button></div>
+<div id="abajo"><button class="btn claro" id="otro">Triar un altre</button></div>
 <div id="menu">
-  <h2>Elige el rompecabezas</h2>
-  <div><button class="btn" data-f="0">Con n&uacute;meros</button></div>
-  <div id="conFotos"><button class="btn" data-f="1">Con una foto</button></div>
-  <p id="sinFotos">Para jugar con fotos de la familia, s&uacute;belas primero en el Memorama.</p>
+  <h2>Tria el trencaclosques lliscant</h2>
+  <div><button class="btn" data-f="0">Amb números</button></div>
+  <div id="conFotos"><button class="btn" data-f="1">Amb una foto</button></div>
+  <p id="sinFotos">Per a jugar amb fotos de la família, puja-les primer al Memorama.</p>
 </div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
@@ -119,7 +119,7 @@
     info(); maquetar();
     J.animar(tab, 'entra');
   }
-  function info() { J.$('info').innerHTML = 'Movimientos: ' + movs; }
+  function info() { J.$('info').innerHTML = 'Moviments: ' + movs; }
   function elegir() {
     jugando = false;
     tab.style.display = 'none'; J.$('abajo').style.display = 'none'; J.$('menu').style.display = 'block';
@@ -146,7 +146,7 @@
         J.chispas(rr.left + 20, rr.top + 20, 8); J.chispas(rr.right - 20, rr.top + 20, 8);
         J.chispas(rr.left + 20, rr.bottom - 20, 8); J.chispas(rr.right - 20, rr.bottom - 20, 8);
       }, 200);
-      setTimeout(function () { J.dialogo('¡Armado! 🎉', 'Lo resolviste en ' + movs + ' movimientos.', [{ texto: 'Otro', accion: elegir }]); }, 1000);
+      setTimeout(function () { J.dialogo('¡Muntat! 🎉', 'L\'has resolt en ' + movs + ' moviments.', [{ texto: 'Un altre', accion: elegir }]); }, 1000);
     }
   });
   J.$('otro').onclick = elegir;
@@ -156,9 +156,9 @@
   J.iniciarBarra();
   J.alRedimensionar(maquetar);
   J.dificultad('deslizar', function (n) { NV = NIV[n]; elegir(); }, {
-    facil: '3 por 3, poco revuelto.',
-    normal: '3 por 3.',
-    dificil: '4 por 4.'
+    facil: '3 per 3, poc barrejat.',
+    normal: '3 per 3.',
+    dificil: '4 per 4.'
   });
 })();
 </script>
