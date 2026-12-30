@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Cuatro">
+<meta name="apple-mobile-web-app-title" content="Quatre en línea">
 <link rel="apple-touch-icon" href="iconos/cuatro.png">
-<title>Cuatro en l&iacute;nea</title>
+<title>Quatre en línea</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #tab { position: absolute; background: #2a5d8f; border-radius: 22px; overflow: hidden; }
@@ -24,10 +24,10 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Cuatro en l&iacute;nea</div>
-  <div id="info">Toca una columna para soltar tu ficha roja</div>
+  <div id="titulo">Quatre en línea</div>
+  <div id="info">Toca una columna per a soltar la teua fitxa roja</div>
 </div>
 <div id="tab"></div>
 <div id="marcador"></div>
@@ -171,12 +171,12 @@
       celebrar(fg.firstChild, i, quien === 1);
     }
     var tit;
-    if (quien === 1) { cuenta.tu++; tit = '¡Ganaste! 🎉'; J.fanfarria(); }
-    else if (quien === 2) { cuenta.compu++; tit = 'Ganó la compu'; J.triste(); }
-    else tit = 'Empate';
+    if (quien === 1) { cuenta.tu++; tit = '¡Has guanyat! 🎉'; J.fanfarria(); }
+    else if (quien === 2) { cuenta.compu++; tit = 'Ha guanyat la compu'; J.triste(); }
+    else tit = 'Empat';
     J.guardar(CLAVE, cuenta); marcador();
     var r = ronda;
-    setTimeout(function () { if (r === ronda) J.dialogo(tit, '', [{ texto: 'Otra vez', accion: nueva }]); }, 900);
+    setTimeout(function () { if (r === ronda) J.dialogo(tit, '', [{ texto: 'Una altra vegada', accion: nueva }]); }, 900);
   }
   // las cuatro fichas ganadoras brincan una tras otra y se quedan latiendo
   function celebrar(disco, i, tuya) {
@@ -187,11 +187,11 @@
       J.animar(disco, 'salto', function () { if (r === ronda) J.animar(disco, 'latido'); });
     }, 120 * i);
   }
-  function marcador() { J.$('marcador').innerHTML = 'T&uacute;: <b>' + cuenta.tu + '</b> &nbsp;&nbsp; Compu: <b>' + cuenta.compu + '</b>'; }
+  function marcador() { J.$('marcador').innerHTML = 'Tu;: <b>' + cuenta.tu + '</b> &nbsp;&nbsp; Compu: <b>' + cuenta.compu + '</b>'; }
   function turnoCompu() {
-    J.$('info').innerHTML = 'Piensa la compu&hellip;';
+    J.$('info').innerHTML = 'La compu pensa&hellip;';
     var r = ronda;
-    setTimeout(function () { if (r !== ronda) return; soltar(elegir(), 2, function () { J.$('info').innerHTML = 'Te toca: toca una columna'; }); }, 350);
+    setTimeout(function () { if (r !== ronda) return; soltar(elegir(), 2, function () { J.$('info').innerHTML = 'Et toca: toca una columna'; }); }, 350);
   }
 
   function nueva() {
@@ -205,23 +205,23 @@
     fin = false; ocupado = false;
     empieza = 3 - empieza;
     marcador();
-    if (empieza === 2) turnoCompu(); else J.$('info').innerHTML = 'Te toca: toca una columna';
+    if (empieza === 2) turnoCompu(); else J.$('info').innerHTML = 'Et toca: toca una columna';
   }
 
   J.toque(tab, function (x) {
     if (ocupado || fin) return;
     var c = Math.floor((x - tab.getBoundingClientRect().left) / celda);
     if (c < 0 || c >= C) return;
-    if (!soltar(c, 1, turnoCompu)) J.aviso('Esa columna está llena');
+    if (!soltar(c, 1, turnoCompu)) J.aviso('Esta columna està plena');
   });
 
   J.iniciarBarra();
   J.alRedimensionar(maquetar);
   maquetar();
   J.dificultad('cuatro', function (n) { P = NIV[n]; nueva(); }, {
-    facil: 'La compu se distrae seguido.',
-    normal: 'La compu piensa unas jugadas adelante.',
-    dificil: 'La compu piensa más hondo y no se distrae.'
+    facil: 'La compu es distreu sovint.',
+    normal: 'La compu pensa algunes jugades endavant.',
+    dificil: 'La compu pensa molt més i no es distreu.'
   });
 })();
 </script>
