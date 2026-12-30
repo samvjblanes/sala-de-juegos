@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Cortar">
+<meta name="apple-mobile-web-app-title" content="Tallar fruites">
 <link rel="apple-touch-icon" href="iconos/cortar.png">
-<title>Cortar frutas</title>
+<title>Tallar fruites</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   body { background: #6b4a2f; }
@@ -21,14 +21,14 @@
 <body>
 <canvas id="lienzo"></canvas>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Cortar frutas</div>
-  <div id="info">R&eacute;cord: 0</div>
+  <div id="titulo">Tallar fruites</div>
+  <div id="info">Rècord: 0</div>
 </div>
 <div id="inicio">
-  <p>Desliza el dedo sobre las frutas para cortarlas.<br>Tienes un minuto.</p>
-  <button id="empezar" class="btn">Empezar</button>
+  <p>Llisca el dit sobre les fruites per a tallar-les.<br>Tens un minut.</p>
+  <button id="empezar" class="btn">Començar</button>
 </div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
@@ -181,8 +181,8 @@
       ctx.stroke();
     }
     if (jugando) {
-      J.$('titulo').innerHTML = puntos + ' frutas';
-      J.$('info').innerHTML = 'Quedan ' + Math.ceil(tiempo) + ' segundos';
+      J.$('titulo').innerHTML = puntos + ' fruites';
+      J.$('info').innerHTML = 'Queden ' + Math.ceil(tiempo) + ' segons';
     }
   }
 
@@ -211,11 +211,11 @@
     var nuevo = puntos > record;
     if (nuevo) record = puntos;
     datos[claveRecord()] = record; J.guardar(CLAVE, datos);
-    J.$('titulo').innerHTML = 'Cortar frutas';
-    J.$('info').innerHTML = 'Récord: ' + record;
+    J.$('titulo').innerHTML = 'Tallar fruites';
+    J.$('info').innerHTML = 'Rècord: ' + record;
     J.tono(660, 0.2); setTimeout(function () { J.tono(880, 0.3); }, 150);
-    J.dialogo('¡Se acabó el tiempo!', 'Cortaste <b>' + puntos + '</b> frutas.' + (nuevo ? '<br>¡Nuevo récord!' : '<br>Tu récord es ' + record + '.'),
-      [{ texto: 'Otra vez', accion: empezar }, { texto: 'Descansar', claro: true, accion: function () { J.$('inicio').style.display = 'block'; dibujar(); } }]);
+    J.dialogo('¡Ha acabat el temps!', 'Has tallat <b>' + puntos + '</b> fruites.' + (nuevo ? '<br>¡Nou rècord!' : '<br>El teu rècord és ' + record + '.'),
+      [{ texto: 'Una altra vegada', accion: empezar }, { texto: 'Descansar', claro: true, accion: function () { J.$('inicio').style.display = 'block'; dibujar(); } }]);
   }
 
   function punto(x, y) { if (jugando) rastro.push({ x: x, y: y, t: Date.now() }); }
@@ -228,18 +228,18 @@
 
   J.$('empezar').onclick = empezar;
   J.iniciarBarra();
-  J.$('info').innerHTML = 'Récord: ' + record;
+  J.$('info').innerHTML = 'Rècord: ' + record;
   J.alRedimensionar(maquetar);
   J.dificultad('cortar', function (n) {
     jugando = false; frutas = []; mitades = []; gotas = []; rastro = [];
     J.$('inicio').style.display = 'block';
     dif = n; P = NIV[n]; record = datos[claveRecord()] || 0;
-    J.$('info').innerHTML = 'Récord: ' + record;
+    J.$('info').innerHTML = 'Rècord: ' + record;
     maquetar();
   }, {
-    facil: 'Frutas grandes que flotan despacio.',
-    normal: 'Frutas a buen paso.',
-    dificil: 'Frutas chicas, rápidas y más seguido.'
+    facil: 'Fruites grans que suren a poc a poc.',
+    normal: 'Fruites a bon ritme.',
+    dificil: 'Fruites xicotetes, ràpides y més seguides.'
   });
 })();
 </script>
