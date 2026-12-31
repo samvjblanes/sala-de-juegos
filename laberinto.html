@@ -18,7 +18,7 @@
   <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
   <div id="titulo">Laberint</div>
-  <div id="info">Porta la catarina fins a la flor amb el dit</div>
+  <div id="info">Porta la marieta fins a la flor amb el dit</div>
 </div>
 <canvas id="lienzo"></canvas>
 <div id="aviso"></div>
@@ -132,7 +132,7 @@
       var r = lienzo.getBoundingClientRect(), m = centro(meta);
       J.chispas(r.left + m[0], r.top + m[1], 12);
       J.puntos('&iexcl;Hi has arribat!', r.left + m[0], r.top + m[1] - 30, '#3d5a36');
-      setTimeout(function () { J.dialogo('&iexcl;Hi has arribat! 🌸', 'La catarina ha trobat la flor.', [{ texto: 'Següent laberint', accion: generar }]); }, 1000);
+      setTimeout(function () { J.dialogo('&iexcl;Hi has arribat! 🌸', 'La marieta ha trobat la flor.', [{ texto: 'Següent laberint', accion: generar }]); }, 1000);
     }
   }
   function empieza(x, y) {
@@ -140,7 +140,7 @@
     var d = celdaEn(x, y);
     arrastrando = d === yo || abierto(yo, d);
     if (d !== yo && arrastrando) hacia(x, y);
-    if (!arrastrando) J.aviso('Arrossega des de la catarina');
+    if (!arrastrando) J.aviso('Arrossega des de la marieta');
   }
   lienzo.addEventListener('touchstart', function (e) { e.preventDefault(); empieza(e.touches[0].clientX, e.touches[0].clientY); }, false);
   lienzo.addEventListener('touchmove', function (e) { e.preventDefault(); if (arrastrando) hacia(e.touches[0].clientX, e.touches[0].clientY); }, false);
