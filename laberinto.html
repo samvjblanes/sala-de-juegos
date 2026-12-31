@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Laberinto">
+<meta name="apple-mobile-web-app-title" content="Laberint">
 <link rel="apple-touch-icon" href="iconos/laberinto.png">
-<title>Laberinto</title>
+<title>Laberint</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #lienzo { position: absolute; }
@@ -15,10 +15,10 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Laberinto</div>
-  <div id="info">Lleva la catarina hasta la flor con el dedo</div>
+  <div id="titulo">Laberint</div>
+  <div id="info">Porta la catarina fins a la flor amb el dit</div>
 </div>
 <canvas id="lienzo"></canvas>
 <div id="aviso"></div>
@@ -30,17 +30,14 @@
   var CLAVE = 'abuela-laberinto-v1';
   var lienzo = J.$('lienzo'), ctx = lienzo.getContext('2d');
   var datos = J.cargar(CLAVE) || {}, nivel = datos.nivel || 1;
-  // base y tope: de qué ancho empieza el laberinto y hasta dónde crece
   var NIV = {
     facil: { base: 3, tope: 9 },
     normal: { base: 4, tope: 16 },
     dificil: { base: 7, tope: 18 }
   };
   var dif = 'normal', P = NIV.normal;
-  // el avance de Normal sigue en «nivel» (el de antes); los otros niveles tienen el suyo
   function claveNivel() { return dif === 'normal' ? 'nivel' : 'nivel-' + dif; }
   var C = 5, F = 4, cel = 60, paredes = [], cam = [], yo = 0, meta = 0, arrastrando = false, listo = false;
-  // paredes[i] = [arriba, derecha, abajo, izquierda]
 
   function generar() {
     var W = J.ancho(), H = J.alto();
@@ -80,7 +77,6 @@
   FLOR.src = J.img('flor'); CATA.src = J.img('catarina');
   function dibujar() {
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, lienzo.width, lienzo.height);
-    // camino recorrido
     ctx.strokeStyle = '#f2c48d'; ctx.lineWidth = cel * 0.35; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
     for (var k = 0; k < cam.length; k++) { var p = centro(cam[k]); if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
@@ -98,7 +94,7 @@
     var t = Math.floor(cel * 0.86);
     var m = centro(meta); if (FLOR.complete) ctx.drawImage(FLOR, m[0] - t / 2, m[1] - t / 2, t, t);
     var y0 = centro(yo); if (CATA.complete) ctx.drawImage(CATA, y0[0] - t / 2, y0[1] - t / 2, t, t);
-    J.$('titulo').innerHTML = 'Laberinto &middot; nivel ' + nivel;
+    J.$('titulo').innerHTML = 'Laberint &middot; nivell ' + nivel;
   }
   function celdaEn(x, y) {
     var r = lienzo.getBoundingClientRect();
@@ -116,13 +112,11 @@
   function hacia(x, y) {
     var d = celdaEn(x, y);
     if (d < 0 || d === yo) return;
-    // si el dedo se adelantó varias casillas, avanza paso a paso mientras no haya pared
     var movio = false;
     for (var n = 0; n < C + F && yo !== d && yo !== meta; n++) {
       var fy = Math.floor(yo / C), cy = yo % C, fd = Math.floor(d / C), cd = d % C, sig;
       if (Math.abs(fd - fy) >= Math.abs(cd - cy)) sig = yo + (fd > fy ? C : -C); else sig = yo + (cd > cy ? 1 : -1);
       if (!abierto(yo, sig)) {
-        // probar el otro eje
         if (cd !== cy && fd !== fy) { sig = Math.abs(fd - fy) >= Math.abs(cd - cy) ? yo + (cd > cy ? 1 : -1) : yo + (fd > fy ? C : -C); if (!abierto(yo, sig)) break; }
         else break;
       }
@@ -135,11 +129,10 @@
     if (yo === meta) {
       arrastrando = false; listo = false;
       nivel++; datos[claveNivel()] = nivel; J.guardar(CLAVE, datos); J.fanfarria();
-      // chispas y letrero sobre la flor
       var r = lienzo.getBoundingClientRect(), m = centro(meta);
       J.chispas(r.left + m[0], r.top + m[1], 12);
-      J.puntos('&iexcl;Llegaste!', r.left + m[0], r.top + m[1] - 30, '#3d5a36');
-      setTimeout(function () { J.dialogo('¡Llegaste! 🌸', 'La catarina encontró la flor.', [{ texto: 'Siguiente laberinto', accion: generar }]); }, 1000);
+      J.puntos('&iexcl;Hi has arribat!', r.left + m[0], r.top + m[1] - 30, '#3d5a36');
+      setTimeout(function () { J.dialogo('&iexcl;Hi has arribat! 🌸', 'La catarina ha trobat la flor.', [{ texto: 'Següent laberint', accion: generar }]); }, 1000);
     }
   }
   function empieza(x, y) {
@@ -147,7 +140,7 @@
     var d = celdaEn(x, y);
     arrastrando = d === yo || abierto(yo, d);
     if (d !== yo && arrastrando) hacia(x, y);
-    if (!arrastrando) J.aviso('Arrastra desde la catarina');
+    if (!arrastrando) J.aviso('Arrossega des de la catarina');
   }
   lienzo.addEventListener('touchstart', function (e) { e.preventDefault(); empieza(e.touches[0].clientX, e.touches[0].clientY); }, false);
   lienzo.addEventListener('touchmove', function (e) { e.preventDefault(); if (arrastrando) hacia(e.touches[0].clientX, e.touches[0].clientY); }, false);
@@ -162,11 +155,11 @@
     dif = n; P = NIV[n]; nivel = datos[claveNivel()] || 1; arrastrando = false;
     generar();
   }, {
-    facil: 'Laberintos chicos con caminos anchos.',
-    normal: 'Empieza chico y crece en cada nivel.',
-    dificil: 'Laberintos grandes desde el principio.'
+    facil: 'Laberints xicotets amb camins amples.',
+    normal: 'Comença xicotet i creix en cada nivell.',
+    dificil: 'Laberints grans des del principi.'
   });
 })();
 </script>
 </body>
-</html>
+</html>   
