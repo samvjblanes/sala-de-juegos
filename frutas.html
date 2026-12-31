@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Frutas">
+<meta name="apple-mobile-web-app-title" content="Fruites">
 <link rel="apple-touch-icon" href="iconos/frutas.png">
-<title>Frutas</title>
+<title>Fruites</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #barra { height: 104px; }
@@ -44,13 +44,13 @@
 <div id="barra">
   <button id="volver"></button>
   <button id="sonido"></button>
-  <div id="titulo">Nivel 1</div>
-  <div id="info">0 de 400 puntos</div>
+  <div id="titulo">Nivell 1</div>
+  <div id="info">0 de 400 punts</div>
   <div id="progreso"><div></div></div>
 </div>
 <div id="tablero"></div>
 <div id="aviso"></div>
-<div id="movs">Te quedan <b id="nmovs">25</b> movimientos</div>
+<div id="movs">Tens <b id="nmovs">25</b> moviments</div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
 <script src="comun.js"></script>
 <script>
@@ -61,7 +61,7 @@
   // por eso no se usan emojis aquí.
   var FRUTAS = ['r-manzana', 'r-naranja', 'r-limon', 'r-pera', 'r-uva', 'r-sandia'];
   var N = 8;
-  var CLAVE = 'abuela-frutas-v2';      // clave nueva: lo guardado por la versión con el error no se usa
+  var CLAVE = 'abuela-frutas-v2';
   var BORDE = 8;
 
   var tablero = J.$('tablero');
@@ -71,17 +71,15 @@
   var elegido = null;
   var nivel = 1, puntos = 0, movs = 25, puntosMov = 0;
   var timerPista = null, pistaEls = [];
-  // movs: movimientos de más o de menos; meta: qué tantos puntos pide; pista: segundos antes de la pista; tipos: cuántas frutas distintas
   var NIV = {
     facil: { movs: 8, meta: 0.8, pista: 5, tipos: 5 },
     normal: { movs: 0, meta: 1, pista: 8, tipos: 6 },
     dificil: { movs: -5, meta: 1.2, pista: 14, tipos: 6 }
   };
-  var P = NIV.normal, CLAVE_N = CLAVE;   // Normal guarda donde siempre; los otros niveles aparte
+  var P = NIV.normal, CLAVE_N = CLAVE_N;
 
   function ponerOcupado(v) { ocupado = v; ocupadoDesde = v ? new Date().getTime() : 0; }
 
-  // ---------- guardado ----------
   function guardar() {
     var tipos = [];
     for (var f = 0; f < N; f++) {
@@ -89,14 +87,13 @@
       for (var c = 0; c < N; c++) fila.push(grid[f] && grid[f][c] ? grid[f][c].t : 0);
       tipos.push(fila);
     }
-    if (!grid.length) return;   // todavía no se elige el nivel
+    if (!grid.length) return;
     J.guardar(CLAVE_N, { nivel: nivel, puntos: puntos, movs: movs, tipos: tipos });
   }
 
   function metaDe(n) { return Math.round((400 + (n - 1) * 120) * P.meta / 10) * 10; }
   function movsDe(n) { return (n < 4 ? 25 : 22) + P.movs; }
 
-  // ---------- dibujo ----------
   function posicion(el, f, c, escala) {
     var x = c * tam, y = f * tam;
     var t = 'translate3d(' + x + 'px,' + y + 'px,0)' + (escala ? ' scale(' + escala + ')' : '');
@@ -159,10 +156,8 @@
     }
   }
 
-  // ---------- lógica ----------
   function azar() { return Math.floor(Math.random() * P.tipos); }
 
-  // OJO: «vacío» es null, nunca -1 (el -1 cuenta como verdadero y causó el error de versiones viejas)
   function hayLineaEn(t, f, c) {
     var v = t[f][c];
     if (v === null) return false;
@@ -224,7 +219,6 @@
     for (f = 0; f < N; f++) for (c = 0; c < N; c++) conAnimar(grid[f][c].el);
   }
 
-  // devuelve una marca con 1 en las casillas que forman línea, o null si no hay
   function buscarLineas() {
     var marca = [], hay = false, f, c, i, n, v;
     for (f = 0; f < N; f++) { marca.push([]); for (c = 0; c < N; c++) marca[f].push(0); }
@@ -263,7 +257,7 @@
     setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 900);
   }
 
-  var FRASES = ['', '', '&iexcl;Bien!', '&iexcl;Muy bien!', '&iexcl;Excelente!', '&iexcl;Incre&iacute;ble!'];
+  var FRASES = ['', '', '&iexcl;Be!', '&iexcl;Molt be!', '&iexcl;Excelent!', '&iexcl;Incre&iacute;ble!'];
 
   function resolver(cadena) {
     var marca = cadena > 10 ? null : buscarLineas();
@@ -281,7 +275,7 @@
         if (marca[f][c]) {
           cuenta++; sf += f; sc += c;
           var el = grid[f][c].el;
-          if (cuenta === 1 || cuenta % 3 === 0) { var pc = J.centro(el); J.chispas(pc.x, pc.y, 5); }   // chispitas donde se juntaron
+          if (cuenta === 1 || cuenta % 3 === 0) { var pc = J.centro(el); J.chispas(pc.x, pc.y, 5); }
           el.style.opacity = '0';
           posicion(el, f, c, 1.4);
           grid[f][c] = null;
@@ -291,7 +285,6 @@
     }
     J.tono(520 + cadena * 110, 0.16);
     var gana = cuenta * (10 + (Math.min(cadena, 5) - 1) * 5);
-    // tope: una sola jugada nunca da más de la mitad de la meta
     var tope = Math.floor(metaDe(nivel) / 2);
     if (puntosMov + gana > tope) gana = Math.max(0, tope - puntosMov);
     puntosMov += gana;
@@ -323,7 +316,7 @@
       for (c = 0; c < N; c++) {
         for (f = 0; f < N; f++) {
           var e3 = grid[f][c].el;
-          if (e3.nueva) { e3.nueva = false; conAnimar(e3); posicion(e3, f, c); J.animar(e3.firstChild, 'rebote', null, 200); }   // al caer se aplastan tantito
+          if (e3.nueva) { e3.nueva = false; conAnimar(e3); posicion(e3, f, c); J.animar(e3.firstChild, 'rebote', null, 200); }
         }
       }
       setTimeout(function () { resolver(cadena + 1); }, 300);
@@ -354,11 +347,10 @@
 
   function revolver() {
     ponerOcupado(true);
-    J.aviso('Revolviendo&hellip;');
+    J.aviso('Barallant&hellip;');
     setTimeout(function () { ponerTablero(tableroNuevo()); ponerOcupado(false); guardar(); programarPista(); }, 700);
   }
 
-  // ---------- pistas ----------
   function quitarPista() {
     if (timerPista) { clearTimeout(timerPista); timerPista = null; }
     for (var i = 0; i < pistaEls.length; i++) pistaEls[i].className = pistaEls[i].className.replace(' pista', '');
@@ -378,11 +370,10 @@
     }, P.pista * 1000);
   }
 
-  // ---------- datos y fin ----------
   function pintarDatos() {
     var meta = metaDe(nivel);
-    J.$('titulo').innerHTML = 'Nivel ' + nivel;
-    J.$('info').innerHTML = Math.min(puntos, meta) + ' de ' + meta + ' puntos';
+    J.$('titulo').innerHTML = 'Nivell ' + nivel;
+    J.$('info').innerHTML = Math.min(puntos, meta) + ' de ' + meta + ' punts';
     J.$('progreso').firstChild.style.width = Math.min(100, Math.round(puntos * 100 / meta)) + '%';
     J.$('nmovs').innerHTML = movs;
   }
@@ -391,24 +382,23 @@
     if (puntos >= metaDe(nivel)) {
       ponerOcupado(true);
       var estrellas = movs >= 8 ? 3 : (movs >= 3 ? 2 : 1);
-      var txt = 'Completaste el nivel ' + nivel + '.<br>';
+      var txt = 'Has completat el nivell ' + nivel + '.<br>';
       for (var i = 0; i < 3; i++) txt += '<img src="' + J.img('estrella') + '" style="width:54px;height:54px;margin:8px 3px 0 3px;' + (i < estrellas ? '' : 'opacity:.2') + '" alt="">';
       nivel++;
       puntos = 0; movs = movsDe(nivel);
-      J.guardar(CLAVE_N, { nivel: nivel });   // ya cuenta como nivel siguiente aunque se cierre
-      J.dialogo('&iexcl;Ganaste! 🎉', txt, [{ texto: 'Siguiente nivel', accion: empezarNivel }]);
+      J.guardar(CLAVE_N, { nivel: nivel });
+      J.dialogo('&iexcl;Has guanyat! 🎉', txt, [{ texto: 'Següent nivell', accion: empezarNivel }]);
       return true;
     }
     if (movs <= 0) {
       ponerOcupado(true);
       var falta = metaDe(nivel) - puntos;
-      J.dialogo('&iexcl;Casi!', 'Te faltaron ' + falta + ' puntos.<br>No pasa nada, int&eacute;ntalo otra vez.', [{ texto: 'Jugar otra vez', accion: empezarNivel }], 'manzana');
+      J.dialogo('&iexcl;Gairebé!', 'T\'han faltat ' + falta + ' punts.<br>No passa res, int&eacute;nta-ho una altra vegada.', [{ texto: 'Jugar una altra vegada', accion: empezarNivel }], 'manzana');
       return true;
     }
     return false;
   }
 
-  // el tablero entra y las frutas aparecen fila por fila
   function entrada() {
     J.animar(tablero, 'entra');
     for (var f = 0; f < N; f++) for (var c = 0; c < N; c++) if (grid[f][c]) J.animar(grid[f][c].el.firstChild, 'aparece', null, 200 + f * 50 + c * 12);
@@ -425,7 +415,6 @@
     programarPista();
   }
 
-  // ---------- toques ----------
   var toque = null;
   function celdaDesde(x, y) {
     var r = tablero.getBoundingClientRect();
@@ -481,7 +470,6 @@
   window.addEventListener('mousemove', function (e) { if (toque) mover(e.clientX, e.clientY); }, false);
   window.addEventListener('mouseup', function () { fin(); }, false);
 
-  // Seguro contra trabas: si el juego se queda «ocupado» más de 9 s sin ventana abierta, se destraba solo.
   setInterval(function () {
     if (ocupado && ocupadoDesde && new Date().getTime() - ocupadoDesde > 9000 && J.$('capa').style.display !== 'block') {
       for (var f = 0; f < N; f++) for (var c = 0; c < N; c++) if (!grid[f][c]) { ponerTablero(tableroNuevo()); f = N; break; }
@@ -493,14 +481,13 @@
   J.iniciarBarra(guardar);
   J.alRedimensionar(maquetar);
 
-  // ---------- arranque ----------
   maquetar();
   var primera = true;
   J.dificultad('frutas', function (n) {
   P = NIV[n]; CLAVE_N = n === 'normal' ? CLAVE : CLAVE + '-' + n;
   quitarPista(); elegido = null; nivel = 1;
   var g = J.cargar(CLAVE_N);
-  if (!primera) g = g && typeof g.nivel === 'number' ? { nivel: g.nivel } : null;   // al cambiar de nivel, tablero nuevo (se queda en su nivel)
+  if (!primera) g = g && typeof g.nivel === 'number' ? { nivel: g.nivel } : null;
   primera = false;
   function guardadoValido(g) {
     if (!g || !g.tipos || g.tipos.length !== N) return false;
@@ -520,12 +507,15 @@
     empezarNivel();
   }
   }, {
-    facil: 'Más movimientos, menos puntos y pistas rápidas.',
-    normal: 'Como siempre: 25 movimientos.',
-    dificil: 'Menos movimientos, más puntos y casi sin pistas.'
+    facil: 'Més moviments, menys punts i pistes ràpides.',
+    normal: 'Com sempre: 25 moviments.',
+    dificil: 'Menys moviments, més punts i gairebé sense pistes.'
   });
   J.borrar('abuela-frutas-v1');
 })();
 </script>
 </body>
-</html>
+</html>   
+
+
+
