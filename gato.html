@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Gato">
+<meta name="apple-mobile-web-app-title" content="Tres en ratlla">
 <link rel="apple-touch-icon" href="iconos/gato.png">
-<title>Gato</title>
+<title>Tres en ratlla</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #tab { position: absolute; background: #3b2f22; border-radius: 20px; }
@@ -22,10 +22,10 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Gato</div>
-  <div id="info">T&uacute; eres la X roja</div>
+  <div id="titulo">Tres en ratlla</div>
+  <div id="info">Tu ets la X roja</div>
 </div>
 <div id="tab"></div>
 <div id="marcador"></div>
@@ -37,7 +37,6 @@
   'use strict';
   var CLAVE = 'abuela-gato-v1';
   var tab = J.$('tab'), els = [], t = [], turno = 'x', fin = false, empieza = 'x';
-  // qué tan seguido se distrae la compu (Normal = como siempre)
   var DISTRAE = { facil: 0.6, normal: 0.3, dificil: 0.08 }, distrae = 0.3;
   var cuenta = J.cargar(CLAVE) || { tu: 0, compu: 0, empate: 0 };
   var LINEAS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
@@ -69,7 +68,6 @@
   }
   function lleno(b) { for (var k = 0; k < 9; k++) if (!b[k]) return false; return true; }
 
-  // minimax completo (el tablero es chico)
   function valor(b, quien) {
     var g = ganador(b);
     if (g) return b[g[0]] === 'o' ? 10 : -10;
@@ -87,7 +85,6 @@
   function jugadaCompu() {
     var libres = [], k;
     for (k = 0; k < 9; k++) if (!t[k]) libres.push(k);
-    // a veces se distrae, para que la abuela pueda ganar
     if (Math.random() < distrae) return J.uno(libres);
     var mejor = -99, opciones = [];
     for (k = 0; k < libres.length; k++) {
@@ -105,10 +102,10 @@
       var nuevo = t[k] && !previo[k];
       els[k].innerHTML = t[k] === 'x' ? '<span>X</span>' : t[k] === 'o' ? '<span>O</span>' : '';
       els[k].className = 'c ' + t[k] + J.anim(els[k]);
-      if (nuevo) J.animar(els[k].firstChild, 'aparece');   // la X o la O sale con un estirón
+      if (nuevo) J.animar(els[k].firstChild, 'aparece');
     }
     previo = t.slice();
-    J.$('marcador').innerHTML = 'T&uacute;: <b>' + cuenta.tu + '</b> &nbsp;&nbsp; Compu: <b>' + cuenta.compu + '</b> &nbsp;&nbsp; Empates: <b>' + cuenta.empate + '</b>';
+    J.$('marcador').innerHTML = 'Tu: <b>' + cuenta.tu + '</b> &nbsp;&nbsp; Compu: <b>' + cuenta.compu + '</b> &nbsp;&nbsp; Empats: <b>' + cuenta.empate + '</b>';
   }
 
   function revisar() {
@@ -119,7 +116,7 @@
       if (g) {
         for (var k = 0; k < 3; k++) {
           els[g[k]].className += ' gana';
-          (function (el, i, tuya) {   // la línea ganadora brinca casilla por casilla y se queda latiendo
+          (function (el, i, tuya) {
             setTimeout(function () {
               if (!fin) return;
               if (tuya) { var p = J.centro(el); J.chispas(p.x, p.y, 8); }
@@ -127,12 +124,12 @@
             }, 130 * i);
           })(els[g[k]], k, t[g[0]] === 'x');
         }
-        if (t[g[0]] === 'x') { cuenta.tu++; msg = '¡Ganaste! 🎉'; J.fanfarria(); }
-        else { cuenta.compu++; msg = 'Ganó la compu'; J.triste(); }
-      } else { cuenta.empate++; msg = 'Empate'; J.tono(440, 0.2); }
+        if (t[g[0]] === 'x') { cuenta.tu++; msg = '&iexcl;Has guanyat! 🎉'; J.fanfarria(); }
+        else { cuenta.compu++; msg = 'Ha guanyat la compu'; J.triste(); }
+      } else { cuenta.empate++; msg = 'Empat'; J.tono(440, 0.2); }
       J.guardar(CLAVE, cuenta);
-      J.$('marcador').innerHTML = 'T&uacute;: <b>' + cuenta.tu + '</b> &nbsp;&nbsp; Compu: <b>' + cuenta.compu + '</b> &nbsp;&nbsp; Empates: <b>' + cuenta.empate + '</b>';
-      setTimeout(function () { J.dialogo(msg, '', [{ texto: 'Otra vez', accion: nueva }]); }, 700);
+      J.$('marcador').innerHTML = 'Tu: <b>' + cuenta.tu + '</b> &nbsp;&nbsp; Compu: <b>' + cuenta.compu + '</b> &nbsp;&nbsp; Empats: <b>' + cuenta.empate + '</b>';
+      setTimeout(function () { J.dialogo(msg, '', [{ texto: 'Una altra vegada', accion: nueva }]); }, 700);
       return true;
     }
     return false;
@@ -141,12 +138,12 @@
   function nueva() {
     t = ['', '', '', '', '', '', '', '', ''];
     fin = false; previo = t.slice();
-    J.escalonar(els, 'aparece', 45);   // las casillas aparecen una tras otra
+    J.escalonar(els, 'aparece', 45);
     empieza = empieza === 'x' ? 'o' : 'x';
     turno = empieza;
     pintar();
-    if (turno === 'o') { J.$('info').innerHTML = 'Empieza la compu&hellip;'; setTimeout(compu, 600); }
-    else J.$('info').innerHTML = 'Te toca. T&uacute; eres la X roja';
+    if (turno === 'o') { J.$('info').innerHTML = 'Comença la compu&hellip;'; setTimeout(compu, 600); }
+    else J.$('info').innerHTML = 'Et toca. Tu ets la X roja';
   }
 
   function compu() {
@@ -154,7 +151,7 @@
     var k = jugadaCompu();
     t[k] = 'o'; J.tono(330, 0.1, 'triangle');
     pintar();
-    if (!revisar()) { turno = 'x'; J.$('info').innerHTML = 'Te toca. T&uacute; eres la X roja'; }
+    if (!revisar()) { turno = 'x'; J.$('info').innerHTML = 'Et toca. Tu ets la X roja'; }
   }
 
   J.toque(tab, function (x, y, obj) {
@@ -163,7 +160,7 @@
     t[el.pos] = 'x'; J.tono(520, 0.1, 'triangle');
     pintar();
     if (revisar()) return;
-    turno = 'o'; J.$('info').innerHTML = 'Piensa la compu&hellip;';
+    turno = 'o'; J.$('info').innerHTML = 'La compu està pensant&hellip;';
     setTimeout(compu, 550);
   });
 
@@ -171,11 +168,14 @@
   J.alRedimensionar(maquetar);
   maquetar();
   J.dificultad('gato', function (n) { distrae = DISTRAE[n]; empieza = 'o'; nueva(); }, {
-    facil: 'La compu se distrae seguido.',
-    normal: 'La compu a veces se equivoca.',
-    dificil: 'La compu casi no se equivoca.'
+    facil: 'La compu es distreu sovint.',
+    normal: 'La compu de vegades s\'equivoca.',
+    dificil: 'La compu quasi mai no s\'equivoca.'
   });
 })();
 </script>
 </body>
-</html>
+</html>   
+
+
+
