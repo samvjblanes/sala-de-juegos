@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Loter&iacute;a">
+<meta name="apple-mobile-web-app-title" content="Loteria">
 <link rel="apple-touch-icon" href="iconos/loteria.png">
-<title>Loter&iacute;a</title>
+<title>Loteria</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   body { background: #c9473a; }
@@ -17,7 +17,6 @@
   .carta .dib { display: block; margin: 0 auto; pointer-events: none; }
   .carta .nom { position: absolute; left: 0; right: 0; bottom: 0; font-weight: 800; color: #3a2a1f; background: #f6ead2; border-top: 2px solid #3a2a1f; white-space: nowrap; overflow: hidden; }
   .carta .frijol { position: absolute; pointer-events: none; -webkit-animation: pon 0.45s ease-out; animation: pon 0.45s ease-out; }
-  /* el frijol cae desde arriba y rebota en la carta */
   @-webkit-keyframes pon { 0% { -webkit-transform: translate3d(0,-50px,0) scale(1.4); opacity: 0; } 45% { -webkit-transform: translate3d(0,0,0) scale(0.88, 1.08); opacity: 1; } 65% { -webkit-transform: translate3d(0,-8px,0) scale(1.05, 0.95); } 100% { -webkit-transform: translate3d(0,0,0) scale(1); opacity: 1; } }
   @keyframes pon { 0% { transform: translate3d(0,-50px,0) scale(1.4); opacity: 0; } 45% { transform: translate3d(0,0,0) scale(0.88, 1.08); opacity: 1; } 65% { transform: translate3d(0,-8px,0) scale(1.05, 0.95); } 100% { transform: translate3d(0,0,0) scale(1); opacity: 1; } }
   .carta.gana { background: #d7efc0; }
@@ -26,7 +25,6 @@
   @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   #canta { position: absolute; text-align: center; }
   #grande { position: relative; margin: 0 auto; }
-  /* la carta cantada se voltea en 3D */
   #grande.nueva { -webkit-animation: jVoltea2 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.25); animation: jVoltea2 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.25); }
   #verso { font-size: 22px; font-weight: 600; color: #fffaf0; line-height: 1.3; margin-top: 10px; min-height: 58px; }
   #salieron { margin-top: 8px; font-size: 0; }
@@ -42,7 +40,7 @@
 <div id="barra">
   <button id="volver" class="btn claro"></button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Loter&iacute;a</div>
+  <div id="titulo">Loteria</div>
   <div id="info"></div>
 </div>
 <div id="tabla"></div>
@@ -50,9 +48,9 @@
   <div id="grande"></div>
   <div id="verso"></div>
   <div id="salieron"></div>
-  <div id="controles"><button class="btn claro chico" id="pausa">Pausa</button><button class="btn claro chico" id="lento">M&aacute;s despacio</button></div>
+  <div id="controles"><button class="btn claro chico" id="pausa">Pausa</button><button class="btn claro chico" id="lento">M&eacute;s a poc a poc</button></div>
 </div>
-<div id="inicio"><p>La compu canta las cartas.<br>Si la tienes en tu tabla, t&oacute;cala para ponerle un frijol.<br>Llena una fila, columna o diagonal y &iexcl;Loter&iacute;a!</p><button class="btn" id="empezar">Empezar</button></div>
+<div id="inicio"><p>La compu canta les cartes.<br>Si la tens en la teua taula, toca-la per a posar-li una faba.<br>Ompli una fila, columna o diagonal i &iexcl;Loteria!</p><button class="btn" id="empezar">Comen&ccedil;ar</button></div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
 <script src="comun.js"></script>
@@ -60,50 +58,49 @@
 (function () {
   'use strict';
   var CLAVE = 'abuela-loteria-v1';
-  // [dibujo, nombre, verso que canta la compu]
   var CARTAS = [
-    ['r-manzana', 'La manzana', 'Roja y brillante, para la maestra'],
-    ['r-sandia', 'La sandía', 'Fresquita en el calor'],
-    ['r-pera', 'La pera', 'Dulce y jugosa, ¿quién la espera?'],
-    ['r-uva', 'Las uvas', 'Doce en Año Nuevo'],
-    ['r-naranja', 'La naranja', 'Para el jugo de la mañana'],
-    ['r-limon', 'El limón', 'Para los tacos y el caldo'],
-    ['pina', 'La piña', 'Con su corona de reina'],
-    ['platano', 'El plátano', 'Amarillo y fácil de pelar'],
-    ['elote', 'El elote', 'Con mayonesa y chile'],
-    ['gato', 'El gato', 'Duerme todo el día'],
-    ['perro', 'El perro', 'El mejor amigo de la casa'],
-    ['gallina', 'La gallina', 'Cacarea cuando pone'],
-    ['vaca', 'La vaca', 'Muu, la de la leche'],
-    ['cerdo', 'El cochinito', 'Se revuelca en el lodo'],
-    ['conejo', 'El conejo', 'Orejas largas y brinca'],
-    ['rana', 'La rana', 'Salta y salta en el charco'],
-    ['pajaro', 'El pájaro', 'Canta desde temprano'],
-    ['pez', 'El pescado', 'Nada y nada sin cansarse'],
-    ['tortuga', 'La tortuga', 'Despacito pero llega'],
-    ['catarina', 'La catarina', 'Roja con sus puntitos'],
-    ['abeja', 'La abeja', 'Zumba y hace miel'],
-    ['caracol', 'El caracol', 'Lleva su casa en la espalda'],
-    ['rosa', 'La rosa', 'Bonita pero con espinas'],
-    ['girasol', 'El girasol', 'Siempre mirando al sol'],
-    ['cactus', 'El nopal', 'Con espinas y con tunas'],
-    ['arbol', 'El árbol', 'Da sombra y da frutos'],
-    ['sol', 'El sol', 'Calienta a todo el mundo'],
-    ['luna', 'La luna', 'Alumbra en la noche'],
-    ['estrella', 'La estrella', 'Brilla allá en lo alto'],
-    ['nube', 'La nube', 'Trae la lluvia'],
-    ['corazon', 'El corazón', 'No me extrañes, corazón'],
-    ['campana', 'La campana', 'Llama a misa los domingos'],
-    ['sombrero', 'El sombrero', 'Para cubrirse del sol'],
-    ['guitarra', 'La guitarra', 'Para la serenata'],
-    ['barco', 'El barco', 'Navega por el mar'],
-    ['paraguas', 'El paraguas', 'Que no te moje la lluvia'],
-    ['casa', 'La casa', 'Donde vive la familia'],
-    ['taza', 'El jarrito', 'Café de olla calientito'],
-    ['pastel', 'El pastel', 'Para las mañanitas'],
-    ['llave', 'La llave', 'Abre la puerta'],
-    ['bandera', 'La bandera', 'Ondea con el viento'],
-    ['zapato', 'El zapato', 'Bien boleado para la fiesta']
+    ['r-manzana', 'La poma', 'Roja i brillant, per a la mestra'],
+    ['r-sandia', 'el meló', 'Fresquet a la calor'],
+    ['r-pera', 'La pera', 'Dolça i sucosa, qui l\'espera?'],
+    ['r-uva', 'Els raïms', 'Dotze en Any Nou'],
+    ['r-naranja', 'La taronja', 'Per al suc del matí'],
+    ['r-limon', 'El llimó', 'Per a les truites i el caldo'],
+    ['pina', 'La pinya', 'Amb la seua corona de reina'],
+    ['platano', 'El plàtan', 'Groc i fàcil de pelar'],
+    ['elote', 'El blat de moro', 'Amb maionesa i pebre'],
+    ['gato', 'El gat', 'Dorm tot el dia'],
+    ['perro', 'El gos', 'El millor amic de la casa'],
+    ['gallina', 'La gallina', 'Cacareja quan pon'],
+    ['vaca', 'La vaca', 'Muu, la de la llet'],
+    ['cerdo', 'El porquet', 'Es rebolca en el fang'],
+    ['conejo', 'El conill', 'Orelles llargues i pega bot'],
+    ['rana', 'La granota', 'Bota i bota a la bassa'],
+    ['pajaro', 'L\'ocell', 'Canta i canta a tot el món'],
+    ['pez', 'El peix', 'Nada i nada sense cansar-se'],
+    ['tortuga', 'La tortuga', 'A poc a poc però arriba'],
+    ['catarina', 'La marieta', 'Roja amb els seus puntets'],
+    ['abeja', 'L\'abella', 'Un brunzit i fa mel'],
+    ['caracol', 'El caragol', 'Porta la seua casa a l\'esquena'],
+    ['rosa', 'La rosa', 'Bonica però amb espines'],
+    ['girasol', 'El girasol', 'Sempre mirant el sol'],
+    ['cactus', 'El cactus', 'Amb punxes que et fan mal'],
+    ['arbol', 'L\'arbre', 'Dona ombra i dona fruits'],
+    ['sol', 'El sol', 'Escalfa a tothom'],
+    ['luna', 'La lluna', 'Il·lumina a la nit'],
+    ['estrella', 'L\'estrella', 'Brilla allà dalt'],
+    ['nube', 'El núvol', 'Porta la pluja'],
+    ['corazon', 'El cor', 'No m\'estranyes cor'],
+    ['campana', 'La campana', 'Crida a missa els diumenges'],
+    ['sombrero', 'El barret', 'Per a cobrir-se del sol'],
+    ['guitarra', 'La guitarra', 'Per a la serenata'],
+    ['barco', 'El vaixell', 'Navega pel mar'],
+    ['paraguas', 'El paraigües', 'Que no et banye la pluja'],
+    ['casa', 'La casa', 'On viu la família'],
+    ['taza', 'La tassa', 'Cafè d\'olla calentet'],
+    ['pastel', 'El pastís', 'Per a les matinades'],
+    ['llave', 'La clau', 'Obri la porta'],
+    ['bandera', 'La bandera', 'Ondegueja amb el vent'],
+    ['zapato', 'La sabata', 'Molt necessària per a la festa']
   ];
   var LINEAS = [];
   (function () {
@@ -116,7 +113,6 @@
   var timer = null, pausado = false, jugando = false, espera = 7000, cartaW = 100, ganadas = 0;
   var g = J.cargar(CLAVE) || {};
   ganadas = g.ganadas || 0; espera = g.espera || 7000;
-  // pista: tu carta brilla cuando la cantan; lineas: cuántas líneas hay que llenar para ganar
   var NIV = {
     facil: { pista: true, lineas: 1 },
     normal: { pista: false, lineas: 1 },
@@ -124,7 +120,6 @@
   };
   var P = NIV.normal;
 
-  // ---------- voz ----------
   var voz = null;
   function buscarVoz() {
     if (!window.speechSynthesis) return;
@@ -146,7 +141,6 @@
     } catch (e) {}
   }
 
-  // ---------- cartas ----------
   function htmlCarta(k, w, num) {
     var c = CARTAS[k], h = Math.round(w * 1.3), nomH = Math.round(w * 0.24), d = Math.round(Math.min(w * 0.78, h - nomH - 18));
     return (num ? '<div class="num">' + num + '</div>' : '') +
@@ -224,7 +218,7 @@
 
   function cantar() {
     if (!jugando || pausado) return;
-    if (!mazo.length) { jugando = false; J.dialogo('Se acabaron las cartas', '¿Jugamos otra tabla?', [{ texto: 'Otra tabla', accion: empezar }]); return; }
+    if (!mazo.length) { jugando = false; J.dialogo('S\'han acabat les cartes', 'Juguem una altra taula?', [{ texto: 'Una altra taula', accion: empezar }]); return; }
     var k = mazo.shift();
     salidas.push(k);
     var gr = J.$('grande'), gw = gr.cartaW || 200;
@@ -233,13 +227,13 @@
     gr.className = 'carta'; gr.offsetWidth; gr.className = 'carta nueva';
     J.$('verso').innerHTML = CARTAS[k][2];
     var mia = tabla.indexOf(k);
-    if (P.pista && mia >= 0) els[mia].className = 'carta pista';   // Fácil: tu carta brilla
+    if (P.pista && mia >= 0) els[mia].className = 'carta pista';
     var s = '';
     for (var i = salidas.length - 2; i >= 0 && i >= salidas.length - 6; i--) s += '<img src="' + J.img(CARTAS[salidas[i]][0]) + '" alt="">';
     J.$('salieron').innerHTML = s;
     J.tono(520, 0.08);
     decir(CARTAS[k][2] + '. ' + CARTAS[k][1] + '.');
-    J.$('info').innerHTML = 'Han salido ' + salidas.length + ' cartas &nbsp; Loterías: ' + ganadas;
+    J.$('info').innerHTML = 'Han eixit ' + salidas.length + ' cartes &nbsp; Loterias: ' + ganadas;
     timer = setTimeout(cantar, espera);
   }
 
@@ -255,7 +249,7 @@
 
   function tocar(i) {
     if (!jugando || marcada[i]) return;
-    if (salidas.indexOf(tabla[i]) < 0) { J.tono(220, 0.12); J.aviso('Esa todavía no sale'); J.animar(els[i], 'sacude'); return; }
+    if (salidas.indexOf(tabla[i]) < 0) { J.tono(220, 0.12); J.aviso('Esta encara no ha eixit'); J.animar(els[i], 'sacude'); return; }
     marcada[i] = true; ponerFrijol(i);
     if (els[i].className === 'carta pista') els[i].className = 'carta';
     J.tono(700, 0.07, 'triangle');
@@ -268,9 +262,9 @@
       }
       var pt = J.centro(tablaEl); J.chispas(pt.x - 100, pt.y, 10); J.chispas(pt.x + 100, pt.y, 10);
       ganadas++; J.guardar(CLAVE, { ganadas: ganadas, espera: espera });
-      decir('¡Lotería!');
+      decir('&iexcl;Loteria!');
       setTimeout(function () {
-        J.dialogo('¡Lotería! 🎉', 'Llenaste una línea con ' + salidas.length + ' cartas cantadas.', [{ texto: 'Otra tabla', accion: empezar }]);
+        J.dialogo('&iexcl;Loteria! 🎉', 'Has omplit una línia amb ' + salidas.length + ' cartes cantades.', [{ texto: 'Una altra taula', accion: empezar }]);
       }, 1100 + Math.floor(linea.length / 4) * 440);
     }
   }
@@ -280,9 +274,9 @@
     J.$('inicio').style.display = 'none';
     tablaEl.style.visibility = J.$('canta').style.visibility = 'visible';
     nuevaPartida();
-    J.escalonar(els, 'aparece', 45);   // las 16 cartas de la tabla aparecen una tras otra
+    J.escalonar(els, 'aparece', 45);
     jugando = true; pausado = false; J.$('pausa').innerHTML = 'Pausa';
-    decir('¡Corre y se va!');
+    decir('&iexcl;Corre i se va!');
     timer = setTimeout(cantar, 1500);
   }
 
@@ -295,16 +289,16 @@
     clearTimeout(timer);
     if (!pausado) timer = setTimeout(cantar, 800);
   };
-  function textoLento() { J.$('lento').innerHTML = espera >= 10000 ? 'M&aacute;s r&aacute;pido' : 'M&aacute;s despacio'; }
+  function textoLento() { J.$('lento').innerHTML = espera >= 10000 ? 'M&eacute;s r&aacute;pid' : 'M&eacute;s a poc a poc'; }
   J.$('lento').onclick = function () {
     espera = espera >= 10000 ? 7000 : 11000;
     textoLento(); J.guardar(CLAVE, { ganadas: ganadas, espera: espera });
-    J.aviso(espera >= 10000 ? 'Más despacio' : 'Más rápido');
+    J.aviso(espera >= 10000 ? 'Més a poc a poc' : 'Més ràpid');
   };
 
   J.iniciarBarra(function () { if (window.speechSynthesis) window.speechSynthesis.cancel(); });
   textoLento();
-  J.$('info').innerHTML = 'Loterías: ' + ganadas;
+  J.$('info').innerHTML = 'Loteries: ' + ganadas;
   J.alRedimensionar(maquetar);
   J.dificultad('loteria', function (n) {
     P = NIV[n]; clearTimeout(timer); jugando = false; pausado = false;
@@ -313,11 +307,11 @@
     tablaEl.style.visibility = J.$('canta').style.visibility = 'hidden';
     nuevaPartida();
   }, {
-    facil: 'Tu carta brilla cuando la cantan.',
-    normal: 'Gana con una línea.',
-    dificil: 'Hay que llenar dos líneas.'
+    facil: 'La teua carta brilla quan la canten.',
+    normal: 'Guanya amb una línia.',
+    dificil: 'Cal omplir dues línies.'
   });
 })();
 </script>
 </body>
-</html>
+</html>   
