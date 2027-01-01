@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Memorama">
 <title>Memorama</title>
 <link rel="stylesheet" href="comun.css">
@@ -37,10 +38,10 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
   <div id="titulo">Memorama</div>
-  <div id="info">Encuentra las parejas</div>
+  <div id="info">Troba les parelles</div>
 </div>
 <div id="mesa"></div>
 <div id="menu">
@@ -49,11 +50,11 @@
     <button class="btn" id="jugar">Jugar</button>
   </div>
   <div id="fotosCaja">
-    <h2>Mis fotos</h2>
+    <h2>Les meues fotos</h2>
     <p id="fotosTexto"></p>
-    <span id="subir" class="btn">&#128247; Agregar fotos<input id="archivo" type="file" accept="image/*" multiple></span>
+    <span id="subir" class="btn">&#128247; Afegir fotos<input id="archivo" type="file" accept="image/*" multiple></span>
     <div id="miniaturas"></div>
-    <button id="borrarTodas" class="btn claro chico">Quitar todas las fotos</button>
+    <button id="borrarTodas" class="btn claro chico">Quitar totes les fotos</button>
   </div>
 </div>
 <div id="aviso"></div>
@@ -66,12 +67,11 @@
   var CLAVE_FOTOS = 'abuela-fotos-v1';
   var MAX_FOTOS = 30;
   var LADO_FOTO = 240;
-  // dibujos de respaldo cuando no hay fotos suficientes (todos existen en iOS 9)
   var DIBUJOS = ['r-manzana', 'girasol', 'gato', 'perro', 'rosa', 'fresa', 'pez', 'tulipan', 'pajaro', 'r-sandia', 'cactus', 'tortuga'];
 
   var mesa = J.$('mesa'), menu = J.$('menu');
   var fotos = J.cargar(CLAVE_FOTOS) || [];
-  var cartas = [];      // [{v: foto en texto o emoji, foto: bool, lista}]
+  var cartas = [];
   var pares = 8;
   var abiertas = [];
   var intentos = 0, encontradas = 0;
@@ -82,7 +82,6 @@
     if (cartas.length) J.guardar(CLAVE, { cartas: cartas, pares: pares, intentos: intentos, encontradas: encontradas });
   }
 
-  // ---------- juego ----------
   function mejorRejilla(n) {
     var w = window.innerWidth, h = window.innerHeight - 90;
     var mejor = null;
@@ -134,7 +133,6 @@
     pintarDatos();
     repartir();
   }
-  // las cartas salen volando de un montón abajo al centro, una tras otra
   function repartir() {
     var r = mesa.getBoundingClientRect(), dx = window.innerWidth / 2 - r.left, dy = window.innerHeight + 40 - r.top;
     for (var i = 0; i < els.length; i++) {
@@ -145,15 +143,14 @@
     setTimeout(function () { bloqueado = false; }, 60 + els.length * 45 + 300);
   }
 
-  // voltea la carta en 3D: a la mitad del giro cambia de dorso a cara (o al revés)
   function voltear(i, aLaCara, retraso) {
     var el = els[i];
     J.voltear(el, function () { el.className = aLaCara ? 'carta vista' : 'carta'; }, retraso);
   }
 
   function pintarDatos() {
-    J.$('titulo').innerHTML = encontradas + ' de ' + pares + ' parejas';
-    J.$('info').innerHTML = 'Intentos: ' + intentos;
+    J.$('titulo').innerHTML = encontradas + ' de ' + pares + ' parelles';
+    J.$('info').innerHTML = 'Intents: ' + intentos;
   }
 
   function tocar(i) {
@@ -171,11 +168,10 @@
       encontradas++;
       abiertas = [];
       setTimeout(function () {
-        // las dos brincan de gusto, echan chispas y sale «¡Pareja!»
         J.animar(els[a], 'salto'); J.animar(els[b], 'salto', null, 90);
         var pa = J.centro(els[a]), pb = J.centro(els[b]);
         J.chispas(pa.x, pa.y, 8); J.chispas(pb.x, pb.y, 8);
-        J.puntos('&iexcl;Pareja!', (pa.x + pb.x) / 2, Math.min(pa.y, pb.y) - 30, '#3d5a36');
+        J.puntos('&iexcl;Parella!', (pa.x + pb.x) / 2, Math.min(pa.y, pb.y) - 30, '#3d5a36');
         J.tono(660, 0.15); setTimeout(function () { J.tono(880, 0.2); }, 110);
         setTimeout(function () { els[a].className = 'carta vista lista'; els[b].className = 'carta vista lista'; }, 750);
       }, 480);
@@ -183,8 +179,8 @@
       if (encontradas === pares) {
         J.borrar(CLAVE);
         setTimeout(function () {
-          J.dialogo('¡Ganaste! 🎉', 'Encontraste todas las parejas en ' + intentos + ' intentos.',
-            [{ texto: 'Jugar otra vez', accion: mostrarMenu }]);
+          J.dialogo('&iexcl;Has guanyat! 🎉', 'Has trobat totes les parelles en ' + intentos + ' intents.',
+            [{ texto: 'Jugar una altra vegada', accion: mostrarMenu }]);
         }, 1300);
       }
     } else {
@@ -222,12 +218,11 @@
     cartas = []; mesa.innerHTML = ''; els = [];
     mesa.style.display = 'none';
     J.$('titulo').innerHTML = 'Memorama';
-    J.$('info').innerHTML = 'Encuentra las parejas';
+    J.$('info').innerHTML = 'Troba les parelles';
     menu.style.display = 'block';
     pintarFotos();
   }
 
-  // ---------- mis fotos ----------
   function pintarFotos() {
     var cont = J.$('miniaturas');
     cont.innerHTML = '';
@@ -244,8 +239,8 @@
       cont.appendChild(d);
     }
     J.$('fotosTexto').innerHTML = fotos.length
-      ? 'Tienes ' + fotos.length + ' foto' + (fotos.length === 1 ? '' : 's') + '. Si faltan para el juego, se completan con dibujos.'
-      : 'Agrega fotos de la familia y aparecerán en las cartas. Mientras tanto se juega con dibujos.';
+      ? 'Tens ' + fotos.length + ' foto' + (fotos.length === 1 ? '' : 's') + '. Si en falten per al joc, es completen amb dibuixos.'
+      : 'Afegeix fotos de la família i apareixeran en les cartes. De moment es juga amb dibuixos.';
     J.$('borrarTodas').style.display = fotos.length ? 'inline-block' : 'none';
   }
 
@@ -254,8 +249,6 @@
     catch (e) { return false; }
   }
 
-  // ¿El navegador gira solo las fotos según su EXIF? iOS 9 no lo hace; los navegadores nuevos sí.
-  // Prueba con una imagen de 2x1 marcada con orientación 6: si se ve de 1x2, ya la giró.
   var giraSolo = false;
   (function () {
     var im = new Image();
@@ -263,7 +256,6 @@
     im.src = 'data:image/jpeg;base64,/9j/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAAQACAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAGxsbGxsbLxsbL0IvLy9CWUJCQkJZcFlZWVlZcIhwcHBwcHCIiIiIiIiIiKOjo6Ojo76+vr6+1dXV1dXV1dXV1f/bAEMBISMjNjI2XTIyXd+XfJff39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3//dAAQAAf/aAAwDAQACEQMRAD8AoUUUVynvn//Z';
   })();
 
-  // lee la orientación EXIF (1 a 8) de los primeros bytes de un JPEG
   function orientacionExif(buf) {
     var v = new DataView(buf);
     if (v.byteLength < 4 || v.getUint16(0) !== 0xFFD8) return 1;
@@ -290,7 +282,6 @@
     return 1;
   }
 
-  // recorta la foto en cuadrado, la achica y la regresa como JPEG en texto
   function reducir(img, orient) {
     var w = img.width, h = img.height;
     var lado = Math.min(w, h);
@@ -314,16 +305,15 @@
     return cv.toDataURL('image/jpeg', 0.72);
   }
 
-  // procesa las fotos de una en una (el iPad tiene poca memoria)
   function procesar(lista, i, agregadas) {
     if (i >= lista.length || fotos.length >= MAX_FOTOS) {
       pintarFotos();
-      if (fotos.length >= MAX_FOTOS) J.aviso('Máximo ' + MAX_FOTOS + ' fotos');
-      else if (agregadas) J.aviso('¡Listo! +' + agregadas);
+      if (fotos.length >= MAX_FOTOS) J.aviso('Màxim ' + MAX_FOTOS + ' fotos');
+      else if (agregadas) J.aviso('&iexcl;Llist! +' + agregadas);
       return;
     }
     var archivo = lista[i];
-    J.$('fotosTexto').innerHTML = 'Preparando foto ' + (i + 1) + ' de ' + lista.length + '&hellip;';
+    J.$('fotosTexto').innerHTML = 'Preparant la foto ' + (i + 1) + ' de ' + lista.length + '&hellip;';
     var URLx = window.URL || window.webkitURL;
     var lector = new FileReader();
     lector.onload = function () {
@@ -341,7 +331,7 @@
         img = null;
         if (!ok) {
           pintarFotos();
-          J.dialogo('Ya no caben más fotos', 'El iPad ya no tiene espacio para guardar más. Quita algunas para agregar otras.', [{ texto: 'Entendido' }]);
+          J.dialogo('Ja no hi caben més fotos', 'L\'iPad ja no té espai per a guardar-ne més. N\'elimina algunes per a n\'afegir d\'altres.', [{ texto: 'Entés' }]);
           return;
         }
         setTimeout(function () { procesar(lista, i + 1, agregadas + 1); }, 30);
@@ -360,12 +350,11 @@
     if (lista.length) procesar(lista, 0, 0);
   };
   J.$('borrarTodas').onclick = function () {
-    J.dialogo('¿Quitar todas las fotos?', 'Solo se quitan del juego. Las fotos del iPad no se tocan.', [
+    J.dialogo('&iquest;Quitar totes les fotos?', 'Només es quiten del joc. Les fotos de l\'iPad no es toquen.', [
       { texto: 'Sí, quitar', accion: function () { fotos = []; guardarFotos(); pintarFotos(); } },
       { texto: 'No', claro: true }]);
   };
 
-  // parejas por nivel (Normal = 16 cartas, como siempre)
   var PARES = { facil: 6, normal: 8, dificil: 10 }, dif = 'normal';
   J.$('jugar').onclick = function () { empezar(PARES[dif]); };
 
@@ -374,16 +363,14 @@
   mesa.addEventListener('mousedown', function (e) { tocar(cartaDe(e.target)); }, false);
 
   J.iniciarBarra(guardar);
-  // el menú sí se puede desplazar con el dedo (la barra común bloquea el desplazamiento)
   menu.addEventListener('touchmove', function (e) { e.stopPropagation(); }, false);
   J.alRedimensionar(maquetar);
 
   var primera = true;
   J.dificultad('memorama', function (n) {
     dif = n;
-    J.$('cuantas').innerHTML = (PARES[n] * 2) + ' cartas';
+    J.$('cuantas').innerHTML = (PARES[n] * 2) + ' cartes';
     var g = primera ? J.cargar(CLAVE) : null;
-    // si la partida guardada es de otro tamaño, se empieza de nuevo
     if (g && g.cartas && g.cartas.length && g.pares === PARES[n]) {
       cartas = g.cartas; pares = g.pares; intentos = g.intentos; encontradas = g.encontradas;
       menu.style.display = 'none'; mesa.style.display = 'block';
@@ -392,11 +379,11 @@
     else empezar(PARES[n]);
     primera = false;
   }, {
-    facil: '12 cartas (6 parejas).',
-    normal: '16 cartas (8 parejas).',
-    dificil: '20 cartas (10 parejas).'
+    facil: '12 cartes (6 parelles).',
+    normal: '16 cartes (8 parelles).',
+    dificil: '20 cartes (10 parelles).'
   });
 })();
 </script>
 </body>
-</html>
+</html>   
