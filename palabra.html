@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Palabra">
+<meta name="apple-mobile-web-app-title" content="Paraula">
 <link rel="apple-touch-icon" href="iconos/palabra.png">
-<title>Adivina la palabra</title>
+<title>Endevina la paraula</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #flor { position: absolute; width: 160px; height: 160px; }
@@ -29,9 +29,9 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Adivina la palabra</div>
+  <div id="titulo">Endevina la paraula</div>
   <div id="info"></div>
 </div>
 <div id="flor"><div id="tallo"></div></div>
@@ -46,19 +46,17 @@
   'use strict';
   var CLAVE = 'abuela-palabra-v1';
   var TEMAS = {
-    'Una fruta': ['MANZANA', 'PLATANO', 'NARANJA', 'MANGO', 'SANDIA', 'MELON', 'GUAYABA', 'PAPAYA', 'DURAZNO', 'CIRUELA', 'MANDARINA', 'TORONJA', 'GRANADA', 'TUNA', 'PIÑA', 'FRESA', 'LIMON', 'MAMEY', 'TAMARINDO', 'CEREZA'],
+    'Una fruita': ['MANZANA', 'PLATANO', 'NARANJA', 'MANGO', 'SANDIA', 'MELON', 'GUAYABA', 'PAPAYA', 'DURAZNO', 'CIRUELA', 'MANDARINA', 'TORONJA', 'GRANADA', 'TUNA', 'PIÑA', 'FRESA', 'LIMON', 'MAMEY', 'TAMARINDO', 'CEREZA'],
     'Un animal': ['GALLINA', 'CABALLO', 'CONEJO', 'TORTUGA', 'ELEFANTE', 'JIRAFA', 'PALOMA', 'BORREGO', 'BURRO', 'VACA', 'GATO', 'PERRO', 'PATO', 'LEON', 'TIGRE', 'MARIPOSA', 'COLIBRI', 'ARDILLA', 'CANGREJO', 'CAMELLO'],
-    'Algo de la cocina': ['CAZUELA', 'CUCHARA', 'TENEDOR', 'CUCHILLO', 'SARTEN', 'COMAL', 'MOLCAJETE', 'OLLA', 'PLATO', 'TAZA', 'VASO', 'JARRA', 'LICUADORA', 'ESTUFA', 'HORNO', 'TORTILLERO', 'SERVILLETA', 'MANTEL'],
+    'Alguna cosa de la cuina': ['CAZUELA', 'CUCHARA', 'TENEDOR', 'CUCHILLO', 'SARTEN', 'COMAL', 'MOLCAJETE', 'OLLA', 'PLATO', 'TAZA', 'VASO', 'JARRA', 'LICUADORA', 'ESTUFA', 'HORNO', 'TORTILLERO', 'SERVILLETA', 'MANTEL'],
     'Una flor o planta': ['ROSA', 'GIRASOL', 'MARGARITA', 'TULIPAN', 'CLAVEL', 'ORQUIDEA', 'BUGAMBILIA', 'NOCHEBUENA', 'NOPAL', 'CACTUS', 'HELECHO', 'JAZMIN', 'LIRIO', 'GERANIO', 'CEMPASUCHIL', 'ALCATRAZ'],
     'Un color': ['ROJO', 'AZUL', 'VERDE', 'AMARILLO', 'NARANJA', 'MORADO', 'ROSA', 'BLANCO', 'NEGRO', 'CAFE', 'GRIS', 'DORADO', 'PLATEADO'],
-    'Comida mexicana': ['TAMAL', 'POZOLE', 'TACO', 'ENCHILADA', 'QUESADILLA', 'GORDITA', 'TOSTADA', 'SOPE', 'MOLE', 'CHILAQUILES', 'TLAYUDA', 'BIRRIA', 'ATOLE', 'CHAMPURRADO', 'CONCHA', 'GUACAMOLE', 'FRIJOLES'],
-    'Algo de la casa': ['VENTANA', 'PUERTA', 'ESCALERA', 'SILLON', 'CORTINA', 'ALMOHADA', 'COBIJA', 'ESPEJO', 'RELOJ', 'LAMPARA', 'MACETA', 'TELEVISION', 'REFRIGERADOR', 'ROPERO', 'MESA', 'SILLA']
+    'Menjar mexicà': ['TAMAL', 'POZOLE', 'TACO', 'ENCHILADA', 'QUESADILLA', 'GORDITA', 'TOSTADA', 'SOPE', 'MOLE', 'CHILAQUILES', 'TLAYUDA', 'BIRRIA', 'ATOLE', 'CHAMPURRADO', 'CONCHA', 'GUACAMOLE', 'FRIJOLES'],
+    'Alguna cosa de casa': ['VENTANA', 'PUERTA', 'ESCALERA', 'SILLON', 'CORTINA', 'ALMOHADA', 'COBIJA', 'ESPEJO', 'RELOJ', 'LAMPARA', 'MACETA', 'TELEVISION', 'REFRIGERADOR', 'ROPERO', 'MESA', 'SILLA']
   };
   var TECLAS = 'QWERTYUIOPASDFGHJKLÑZXCVBNM';
   var flor = J.$('flor'), petalos = [], palabra = '', tema = '', usadas = {}, errores = 0, fin = false, PETALOS = 7;
   var marcador = J.cargar(CLAVE) || { ganadas: 0 };
-  // Normal = como siempre. Fácil: palabras cortas, más pétalos y ya trae puesta la primera letra.
-  // Difícil: palabras largas y menos pétalos.
   var NIV = {
     facil: { petalos: 9, min: 1, max: 6, regalo: true },
     normal: { petalos: 7, min: 1, max: 99, regalo: false },
@@ -115,13 +113,12 @@
       d.className = 'letra';
       if (usadas[ch] || fin) d.innerHTML = ch; else { d.innerHTML = '&nbsp;'; completa = false; }
       zona.appendChild(d);
-      if ((usadas[ch] || fin) && !vistas[k]) J.animar(d, 'aparece', null, (n++) * 90);   // la letra nueva sale con un estirón
+      if ((usadas[ch] || fin) && !vistas[k]) J.animar(d, 'aparece', null, (n++) * 90);
       vistas[k] = usadas[ch] || fin;
     }
     for (k = 0; k < PETALOS; k++) {
       var cae = k < errores, pe = petalos[k];
       pe.className = 'petalo' + (cae ? ' cae' : '');
-      // el pétalo se cae girando hacia abajo (y regresa a su lugar en la palabra nueva)
       var tr = cae ? 'translate3d(' + (k % 2 ? 30 : -30) + 'px,170px,0) rotate(' + (pe.giro + (k % 2 ? 70 : -70)) + 'deg)' : 'rotate(' + pe.giro + 'deg)';
       pe.style.webkitTransform = pe.style.transform = tr;
     }
@@ -131,7 +128,7 @@
       bs[k].className = 't' + (usadas[l] ? (palabra.indexOf(l) >= 0 ? ' si' : ' no') : '') + J.anim(bs[k]);
     }
     J.$('pista').innerHTML = 'Pista: <b>' + tema + '</b>';
-    J.$('info').innerHTML = 'Pétalos: ' + (PETALOS - errores) + ' &nbsp; Adivinadas: ' + marcador.ganadas;
+    J.$('info').innerHTML = 'Pètals: ' + (PETALOS - errores) + ' &nbsp; Endevinades: ' + marcador.ganadas;
     maquetar();
     return completa;
   }
@@ -156,25 +153,24 @@
     var completa = pintar();
     if (completa) {
       fin = true; marcador.ganadas++; J.guardar(CLAVE, marcador); J.fanfarria(); pintar();
-      // la palabra entera brinca letra por letra y la flor echa chispas
       var ls = J.$('palabra').childNodes;
       for (var i = 0; i < ls.length; i++) J.animar(ls[i], 'salto', null, 250 + i * 70);
       var pf = J.centro(flor); J.chispas(pf.x, pf.y, 12); J.animar(flor, 'gira');
-      setTimeout(function () { J.dialogo('¡Adivinaste! 🎉', 'Era <b>' + palabra + '</b>.', [{ texto: 'Otra palabra', accion: nueva }]); }, 1300);
+      setTimeout(function () { J.dialogo('&iexcl;L\'has endevinat! 🎉', 'Era <b>' + palabra + '</b>.', [{ texto: 'Una altra paraula', accion: nueva }]); }, 1300);
     } else if (errores >= PETALOS) {
       fin = true; pintar(); J.triste(); J.animar(flor, 'sacude');
-      setTimeout(function () { J.dialogo('Se cayeron los pétalos', 'La palabra era <b>' + palabra + '</b>.', [{ texto: 'Otra palabra', accion: nueva }]); }, 600);
+      setTimeout(function () { J.dialogo('S\'han caigut els pètals', 'La paraula era <b>' + palabra + '</b>.', [{ texto: 'Una altra paraula', accion: nueva }]); }, 600);
     }
   });
 
   J.iniciarBarra();
   J.alRedimensionar(maquetar);
   J.dificultad('palabra', function (n) { P = NIV[n]; PETALOS = P.petalos; armarFlor(); nueva(); }, {
-    facil: 'Palabras cortas, 9 pétalos y te regala la primera letra.',
-    normal: 'Cualquier palabra y 7 pétalos.',
-    dificil: 'Palabras largas y solo 5 pétalos.'
+    facil: 'Paraules curtes, 9 pètals i et regala la primera lletra.',
+    normal: 'Qualsevol paraula i 7 pètals.',
+    dificil: 'Paraules llargues i només 5 pètals.'
   });
 })();
 </script>
 </body>
-</html>
+</html>   
