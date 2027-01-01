@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Preguntas">
+<meta name="apple-mobile-web-app-title" content="Preguntes">
 <link rel="apple-touch-icon" href="iconos/preguntas.png">
-<title>Preguntas</title>
+<title>Preguntes</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #zona { position: absolute; left: 50%; top: 100px; width: 760px; margin-left: -380px; text-align: center; }
@@ -25,9 +25,9 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Preguntas</div>
+  <div id="titulo">Preguntes</div>
   <div id="info"></div>
 </div>
 <div id="zona">
@@ -35,7 +35,7 @@
   <div id="preg"></div>
   <div id="ops"></div>
   <div id="dato"></div>
-  <button class="btn" id="sig">Siguiente pregunta &#8594;</button>
+  <button class="btn" id="sig">Pregunta seg&uuml;ent &#8594;</button>
 </div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
@@ -44,68 +44,64 @@
 (function () {
   'use strict';
   var CLAVE = 'abuela-preguntas-v1';
-  // [tema, pregunta, respuesta correcta, otras opciones..., dato curioso]
-  var P = [
-    ['México', '¿Cuál es la capital de México?', 'Ciudad de México', 'Guadalajara', 'Monterrey', 'Puebla', ''],
-    ['México', '¿Qué animal aparece en el escudo de México?', 'Un águila', 'Un jaguar', 'Un caballo', 'Un toro', 'El águila devora una serpiente parada sobre un nopal.'],
-    ['México', '¿Qué día se celebra la Independencia de México?', '16 de septiembre', '20 de noviembre', '5 de mayo', '1 de mayo', 'El Grito se da la noche del 15.'],
-    ['México', '¿Qué se conmemora el 20 de noviembre?', 'La Revolución Mexicana', 'La Independencia', 'La Batalla de Puebla', 'La Constitución', 'La Revolución inició en 1910.'],
-    ['México', '¿En qué estado está Chichén Itzá?', 'Yucatán', 'Chiapas', 'Oaxaca', 'Quintana Roo', ''],
-    ['México', '¿Cuál es el volcán más alto de México?', 'Pico de Orizaba', 'Popocatépetl', 'Iztaccíhuatl', 'Nevado de Toluca', 'También se llama Citlaltépetl.'],
-    ['México', '¿De qué estado es típico el mole poblano?', 'Puebla', 'Jalisco', 'Sonora', 'Veracruz', ''],
-    ['México', '¿Qué flor se pone en las ofrendas de Día de Muertos?', 'Cempasúchil', 'Rosa', 'Girasol', 'Tulipán', ''],
-    ['México', '¿De qué estado es el tequila?', 'Jalisco', 'Oaxaca', 'Chihuahua', 'Yucatán', 'Viene de la ciudad de Tequila, Jalisco.'],
-    ['México', '¿Quién pintó muchos murales y fue esposo de Frida Kahlo?', 'Diego Rivera', 'José Clemente Orozco', 'Rufino Tamayo', 'David Alfaro Siqueiros', ''],
-    ['México', '¿Quién fue el cura que inició la Independencia?', 'Miguel Hidalgo', 'José María Morelos', 'Benito Juárez', 'Vicente Guerrero', ''],
-    ['México', '¿Qué presidente nació en Guelatao, Oaxaca?', 'Benito Juárez', 'Porfirio Díaz', 'Lázaro Cárdenas', 'Francisco I. Madero', ''],
-    ['México', '¿Cuántos estados tiene México?', '32 entidades (31 estados y la capital)', '25', '28', '40', ''],
-    ['México', '¿En qué ciudad está el Castillo de Chapultepec?', 'Ciudad de México', 'Guanajuato', 'Querétaro', 'Morelia', ''],
-    ['México', '¿Qué bebida caliente se hace con masa de maíz?', 'Atole', 'Café de olla', 'Chocolate', 'Ponche', ''],
-    ['Naturaleza', '¿Cuántas patas tiene una araña?', '8', '6', '10', '4', ''],
-    ['Naturaleza', '¿Cuál es el animal terrestre más grande?', 'El elefante', 'La jirafa', 'El hipopótamo', 'El rinoceronte', ''],
-    ['Naturaleza', '¿Qué animal es el más alto del mundo?', 'La jirafa', 'El elefante', 'El camello', 'El avestruz', ''],
-    ['Naturaleza', '¿Qué mariposa viaja cada año de Canadá a Michoacán?', 'La monarca', 'La morfo azul', 'La cebra', 'La cola de golondrina', ''],
-    ['Naturaleza', '¿De qué se alimentan las abejas?', 'Del néctar de las flores', 'De hojas', 'De insectos', 'De semillas', ''],
-    ['Naturaleza', '¿Cuál es el océano más grande?', 'El Pacífico', 'El Atlántico', 'El Índico', 'El Ártico', ''],
-    ['Naturaleza', '¿Qué planeta es conocido como el planeta rojo?', 'Marte', 'Venus', 'Júpiter', 'Saturno', ''],
-    ['Naturaleza', '¿Cuál es el planeta más grande del sistema solar?', 'Júpiter', 'Saturno', 'La Tierra', 'Neptuno', ''],
-    ['Naturaleza', '¿Qué planeta tiene anillos muy famosos?', 'Saturno', 'Marte', 'Mercurio', 'Venus', ''],
-    ['Naturaleza', '¿A qué temperatura hierve el agua a nivel del mar?', '100 grados', '50 grados', '80 grados', '150 grados', 'En la Ciudad de México hierve como a 93 grados por la altura.'],
-    ['Naturaleza', '¿Cuántos días tiene un año bisiesto?', '366', '365', '364', '360', ''],
-    ['Naturaleza', '¿Qué gas necesitamos respirar para vivir?', 'Oxígeno', 'Helio', 'Nitrógeno', 'Hidrógeno', ''],
-    ['Naturaleza', '¿Qué animal hace “cocoroco” en la mañana?', 'El gallo', 'El pato', 'El burro', 'La vaca', ''],
-    ['Naturaleza', '¿Cuál de estos animales es un mamífero?', 'La ballena', 'El tiburón', 'La tortuga', 'El cocodrilo', 'Las ballenas respiran aire y amamantan a sus crías.'],
-    ['Cuerpo', '¿Cuántos dientes tiene un adulto con todas sus muelas?', '32', '20', '28', '40', ''],
-    ['Cuerpo', '¿Qué órgano bombea la sangre?', 'El corazón', 'El hígado', 'El pulmón', 'El riñón', ''],
-    ['Cuerpo', '¿Cuál es el hueso más largo del cuerpo?', 'El fémur', 'La costilla', 'El brazo', 'La columna', 'Está en el muslo.'],
-    ['Cocina', '¿De qué fruta se hace el guacamole?', 'Aguacate', 'Limón', 'Tomate', 'Mango', ''],
-    ['Cocina', '¿Con qué se hacen las tortillas tradicionales?', 'Masa de maíz', 'Arroz', 'Papa', 'Avena', ''],
-    ['Cocina', '¿Qué ingrediente hace que el pan esponje?', 'La levadura', 'La sal', 'El azúcar', 'El aceite', ''],
-    ['Cocina', '¿Qué se le pone al pozole rojo para darle color?', 'Chile guajillo o ancho', 'Jitomate', 'Betabel', 'Zanahoria', ''],
-    ['Cocina', '¿Cuántos huevos hay en una docena?', '12', '10', '6', '24', ''],
-    ['Cocina', '¿De qué planta sale el chocolate?', 'Del cacao', 'Del café', 'De la caña', 'Del maíz', 'Los pueblos antiguos de México ya lo tomaban.'],
-    ['Mundo', '¿En qué país está la Torre Eiffel?', 'Francia', 'Italia', 'España', 'Inglaterra', ''],
-    ['Mundo', '¿Cuál es el país más grande del mundo?', 'Rusia', 'Canadá', 'China', 'Estados Unidos', ''],
-    ['Mundo', '¿En qué continente está Egipto?', 'África', 'Asia', 'Europa', 'América', ''],
-    ['Mundo', '¿Qué idioma se habla en Brasil?', 'Portugués', 'Español', 'Inglés', 'Francés', ''],
-    ['Mundo', '¿Cuál es el río más caudaloso del mundo?', 'El Amazonas', 'El Nilo', 'El Bravo', 'El Misisipi', ''],
-    ['Mundo', '¿En qué país están las pirámides de Guiza?', 'Egipto', 'México', 'Perú', 'Grecia', ''],
-    ['Mundo', '¿Quién llegó a América en 1492?', 'Cristóbal Colón', 'Hernán Cortés', 'Américo Vespucio', 'Fernando de Magallanes', ''],
-    ['Arte', '¿Quién escribió “Don Quijote de la Mancha”?', 'Miguel de Cervantes', 'Gabriel García Márquez', 'Octavio Paz', 'Juan Rulfo', ''],
-    ['Arte', '¿Quién escribió “Pedro Páramo”?', 'Juan Rulfo', 'Carlos Fuentes', 'Octavio Paz', 'Elena Poniatowska', ''],
-    ['Arte', '¿Quién pintó la Mona Lisa?', 'Leonardo da Vinci', 'Picasso', 'Van Gogh', 'Miguel Ángel', ''],
-    ['Arte', '¿Cuántas cuerdas tiene una guitarra común?', '6', '4', '5', '8', ''],
-    ['Arte', '¿Qué cantante era conocido como “El Charro de Huentitán”?', 'Vicente Fernández', 'Pedro Infante', 'Jorge Negrete', 'Javier Solís', ''],
-    ['Arte', '¿Qué actor y cantante protagonizó “Nosotros los pobres”?', 'Pedro Infante', 'Jorge Negrete', 'Cantinflas', 'Tin Tan', 'La película es de 1948.'],
-    ['Números', '¿Cuánto es 7 por 8?', '56', '54', '48', '64', ''],
-    ['Números', '¿Cuántos minutos tiene una hora?', '60', '100', '30', '24', ''],
-    ['Números', '¿Cuántos lados tiene un triángulo?', '3', '4', '5', '6', ''],
-    ['Números', '¿Cuántos meses tienen 31 días?', '7', '6', '5', '8', 'Enero, marzo, mayo, julio, agosto, octubre y diciembre.'],
-    ['Números', '¿Cuánto es la mitad de 50?', '25', '20', '30', '15', '']
-  ];
+var P = [
+  ['Naturalesa', 'Quin és el punt més alt del País Valencià?', 'L\'Alto de las Barracas', 'El Tinenç', 'El Cabdirol', 'El Penyal de Micalets', 'Està al Rincón de Ademuz, a la serra de Javalambre.'],
+  ['Naturalesa', 'Quin riu és el més llarg que neix i desemboca completament dins del País Valencià?', 'El Xúquer', 'El Túria', 'El Segura', 'El Millars', 'El Xúquer fa 287 km. El Segura neix a Castella-la Manxa.'],
+  ['Naturalesa', 'Quin clima predomina a la costa del País Valencià?', 'Mediterrani sec', 'Atlàntic', 'Continental', 'Subtropical', 'Amb estius secs i calorosos i hiverns suaus.'],
+  ['Naturalesa', 'Quina espècie d\'arbre, originària de l\'oest d\'Àfrica, es va naturalitzar a l\'Albufera?', 'El palmer datus', 'El taronger', 'L\'oliver', 'El xiprer', 'És un símbol de l\'Albufera i de la ciutat d\'Alacant.'],
+  ['Naturalesa', 'Quin és l\'oceà més gran del món?', 'El Pacífic', 'L\'Atlàntic', 'L\'Índic', 'L\'Àrtic', 'Cobreix gairebé un terç de la superfície de la Terra.'],
+  ['Naturalesa', 'Quin planeta és conegut com el planeta vermell?', 'Mart', 'Venus', 'Júpiter', 'Saturn', 'El color vermell és degut a l\'òxid de ferro a la seua superfície.'],
+  ['Naturalesa', 'Quin gas necessitem respirar per a viure?', 'Oxigen', 'Heli', 'Nitrogen', 'Hidrogen', 'L\'aire conté un 21% d\'oxigen.'],
+  ['Naturalesa', 'Quin animal és un mamífer tot i que passa la vida a l\'aigua?', 'La balena', 'El tauró', 'La tortuga', 'El cocodril', 'Les balenes respiren aire i alleten les seues críes.'],
+  ['Món', 'Quin país va ser el primer a legalitzar el matrimoni homosexual el 2001?', 'Països Baixos', 'Bèlgica', 'Canadà', 'Espanya', 'Espanya ho va fer el 2005.'],
+  ['Món', 'Quina ciutat és la capital de Noruega?', 'Oslo', 'Estocolm', 'Hèlsinki', 'Copenhaguen', 'Estocolm és la de Suècia, Hèlsinki la de Finlàndia.'],
+  ['Món', 'Quin riu travessa Viena, Budapest i Belgrad?', 'El Danubi', 'El Rin', 'El Elba', 'El Sava', 'Neix a Alemanya i desemboca a la mar Negra.'],
+  ['Món', 'Quina llengua no pertany a la família indoeuropea?', 'El georgià', 'El grec', 'El polonès', 'El turc', 'El georgià és una llengua caucàsica; el turc és turànic.'],
+  ['Món', 'Quin és el riu més caudalós del món?', 'L\'Amazonas', 'El Nil', 'El Mississipí', 'El Yangtsé', 'Desemboca al Pacífic amb un cabal mitjà de 209.000 m³/s.'],
+  ['Món', 'En quin país estan les piràmides de Giza?', 'Egipte', 'Mèxic', 'Perú', 'Grècia', 'Van ser construïdes cap al 2560 aC.'],
+  ['Món', 'Quin idioma es parla al Brasil?', 'Portuguès', 'Espanyol', 'Anglès', 'Francès', 'És l\'únic país d\'Amèrica Llatina on es parla portuguès.'],
+  ['País Valencià', 'Quin rei va promulgar els Furs del Regne de València?', 'Jaume I', 'Alfons el Cast', 'Pere el Gran', 'Jaume II', 'Els Furs recullen les lleis del regne des de la conquesta del segle XIII.'],
+  ['País Valencià', 'Quina ciutat va ser la primera capital del Regne de València?', 'Xàtiva', 'València', 'Alacant', 'Castelló', 'Xàtiva va ser capital fins que es va traslladar a València.'],
+  ['País Valencià', 'Quina universitat és la més antiga del País Valencià?', 'Universitat de València', 'Universitat de Castelló', 'Universitat d\'Alacant', 'Universitat Politècnica', 'Va ser fundada el 1499 com a Estudi General.'],
+  ['País Valencià', 'Quina festa valenciana va ser declarada Patrimoni Immaterial de la Humanitat per la UNESCO el 2016?', 'Les Falles', 'La Tomatina', 'Els Moros i Cristians', 'La Foguera de Sant Joan', 'És una de les festes més importants d\'Espanya.'],
+  ['País Valencià', 'Quin escriptor valencià va escriure «Terra Baixa» el 1957?', 'Joan Fuster', 'Vicent Andrés Estellés', 'Enric Valor', 'Carles Ros', 'És una de les obres clau del valencianisme cultural.'],
+  ['País Valencià', 'Quin sistema de regadiu heretat dels àrabs és la base de l\'horta de València?', 'Les séquies', 'Els pous', 'Els regadius per aspersió', 'Les nories', 'El sistema de séquies és gestionat pel Tribunal de les Aigües des de fa segles.'],
+  ['Art', 'Quin pintor valencià, conegut com «l\'Espagnoleto», va treballar al Barroc napolità?', 'Josep de Ribera', 'Joan de Joanes', 'Domènico Theotocopoulos', 'Francesc Riba', 'Va néixer a València el 1591 i va morir a Sevilla el 1651.'],
+  ['Art', 'Quin enginyer i arquitecte valencià va dissenyar la Ciutat de les Arts i les Ciències?', 'Santiago Calatrava', 'Francisco Gaudí', 'Mies van der Rohe', 'Zaha Hadid', 'També va dissenyar l\'Aeropuerto de Barajas i el Pont de l\'Albaida.'],
+  ['Art', 'Quin mestre del Barroc va pintar «La rendició de Breda»?', 'Velázquez', 'Murillo', 'Zurbarán', 'Ribera', 'La pintura es troba al museu del Prado.'],
+  ['Art', 'Quin pintor valencià va crear obres clau del Renaixement com «La Magdalena penitent»?', 'Joan de Joanes', 'Josep de Ribera', 'Vicent Casanova', 'Lluís Marcé', 'Va néixer a València cap al 1500 i va morir a Gènova.'],
+  ['Art', 'Quina escultura de Joan Miró es troba a la plaça d\'Espanya de València?', '«Dona i ocell»', '«Personatge amb ocell»', '«Dona al balcó»', '«Nit estrellada»', 'Va ser creada el 1965-1967.'],
+  ['Literatura', 'Quina obra de Joanot Martorell és considerada la primera novel·la cavalleresca impresa a la Península?', '«Tirant lo Blanc»', '«Amadís de Gaula»', '«La Curiosa Filomena»', '«El Llibre de les dones»', 'Va ser escrita cap a 1460 i publicada a València el 1490.'],
+  ['Literatura', 'Quina revista literària valenciana va ser clau per a la recuperació de la llengua el 1901?', '«L\'Avenç»', '«La Veu de Catalunya»', '«Recortes»', '«Els Caps»', 'Dirigida per Teodor Llorente i altres intel·lectuals.'],
+  ['Literatura', 'Quin autor valencià va escriure «El plaer» en català el 1926?', 'Jaime Sisa', 'Ramon Llull', 'Salvador Espriu', 'Carles Riba', 'Jaime Sisa va néixer a València el 1896.'],
+  ['Literatura', 'Quin escriptor valencià va guanyar el Premi Nobel de Literatura el 1977?', 'Vicente Aleixandre', 'Juan Ramón Jiménez', 'César Vallejo', 'Gabriel Miró', 'Aleixandre va néixer a Sevilla, no a València; el Nobel de 1956 va ser per a Juan Ramón Jiménez.'],
+  ['Literatura', 'Quina obra de Cervantes va ser publicada el 1605?', '«Don Quixot de la Mancha»', '«Novels exemplars»', '«Viaje del Parnaso»', '«La Galatea»', 'Va ser una de les primeres novel·les modernes de la literatura universal.'],
+  ['Geografia', 'Quin golf marí banya la costa del País Valencià?', 'El golf de València', 'El golf d\'Alacant', 'El golf de Castelló', 'El golf de Cádiz', 'S\'estén des del cap de Sant Antoni fins al cap de Palos.'],
+  ['Geografia', 'Quina serra fa de límit natural entre les províncies de València i Castelló?', 'La Serra Calderona', 'La Serra de Mariola', 'El massís de Dénia', 'La Serra de Reigler', 'La Calderona separa les comarques de l\'interior de València de les de Castelló.'],
+  ['Geografia', 'Quin cap marítim és el més septentrional del País Valencià?', 'El cap de Sant Antoni', 'El cap de Nert', 'El cap de Palos', 'El cap de Cullera', 'Està a Dénia, al límit amb la província d\'Alacant.'],
+  ['Geografia', 'Quin és el llac natural més gran del País Valencià?', 'L\'Albufera', 'L\'embassament de la Serpis', 'L\'embassament de Forata', 'L\'embassament de Benages', 'L\'Albufera té uns 21 km² i és un parc natural.'],
+  ['Filosofia', 'Quin filòsof grec, nascut a Abdera, és conegut com el «filòsof rient»?', 'Demòcrit', 'Epicur', 'Zenó', 'Aristòtil', 'A diferència d\'Heràclit, anomenat el «filòsof trist».'],
+  ['Filosofia', 'Quina obra d\'Aristòtil tracta sobre l\'organització política ideal?', '«Política»', '«Ètica a Nicòmac»', '«Metafísica»', '«Poètica»', 'Hi defensa que l\'home és un «zoon politikon» (animal polític).'],
+  ['Filosofia', 'Quin filòsof va formular el cèlebre «Cogito, ergo sum»?', 'Descartes', 'Hume', 'Kant', 'Spinoza', 'René Descartes (1596-1650), nascut a La Haye en Touraine.'],
+  ['Filosofia', 'Quina escola filosòfica va fundar Epicur a Atenes?', 'El Jardí', 'L\'Acadèmia', 'El Liceu', 'L\'Estoa', 'Epicur deia que la felicitat consisteix en l\'ausència de dolor (àpatia).'],
+  ['Filosofia', 'Quin filòsof alemany va parlar de la «voluntat de poder»?', 'Nietzsche', 'Schopenhauer', 'Heidegger', 'Hegel', 'La voluntat de poder no és un desig de dominació sinó una força vital.'],
+  ['Civilizacions', 'Quina civilització va fundar la ciutat d\'Empúries cap al 575 aC?', 'Els grecs', 'Els ibers', 'Els romans', 'Els cartaginesos', 'Emporion va ser fundada pels grecs de Massàlia.'],
+  ['Civilizacions', 'Quin califat va governar Al-Andalus des del 929 fins al 1031?', 'El califat de Còrdova', 'El regne de Taifes', 'L\'emirat de Sevilla', 'El regne de Granada', 'Va ser fundat per Abderramán III i va acabar amb la Fitna.'],
+  ['Civilizacions', 'Quina civilització va deixar el sistema de séquies que encara rega l\'horta de València?', 'Els àrabs', 'Els romans', 'Els visigots', 'Els fenicis', 'El sistema de séquies és gestionat pel Tribunal de les Aigües des de l\'edat mitjana.'],
+  ['Civilizacions', 'Quin emperador romà va fer construir el pont de pedra sobre el Xúquer a Xàtiva?', 'Trajà', 'August', 'Domicià', 'Adrià', 'El pont romà de Xàtiva és un dels millor conservats d\'Espanya.'],
+  ['Civilizacions', 'Quina civilització va deixar les restes del Castell de Dénia?', 'Els àrabs', 'Els romans', 'Els visigots', 'Els fenicis', 'El castell va ser construït pels àrabs al segle VIII i ampliat després.'],
+  ['Política', 'Quin tractat va establir la fi de la Guerra dels Trenta Anys el 1648?', 'El tractat de Westfàlia', 'El tractat de Verdun', 'El tractat de Tordesilles', 'El tractat de Nissa', 'Va establir el principi de sobirania nacional.'],
+  ['Política', 'Quina constitució va ser la primera d\'Espanya?', 'La de 1812', 'La de 1869', 'La de 1876', 'La de 1978', 'Va ser aprovada a Cadis, per això se la coneix com «la Pepa».'],
+  ['Política', 'Quin principi polític defensa que el poder legislatiu, executiu i judicial siguen separats?', 'La separació de poders', 'El federalisme', 'El sufragi universal', 'El parlamentarisme', 'Formulat per Montesquieu a «L\'esperit de les lleis» (1748).'],
+  ['Política', 'Quin tractat va crear la Unió Europea en la seua forma actual?', 'El tractat de Lisboa', 'El tractat de Roma', 'El tractat de Maastricht', 'El tractat de París', 'El de Lisboa (2007) va modificar els tractats anteriors i va entrar en vigor el 2009.'],
+  ['Política', 'Quin país va ser el primer a donar el dret de vot a les dones el 1906?', 'Finlàndia', 'Noruega', 'Suècia', 'Dinamarca', 'Finlàndia ho va fer el 1906; Noruega el 1913, Suècia el 1919.'],
+  ['Política', 'Quin tractat va crear la Comunitat Econòmica Europea el 1957?', 'El tractat de Roma', 'El tractat de París', 'El tractat de Maastricht', 'El tractat de Lisboa', 'Va ser signat per sis països: França, Alemanya, Itàlia, Bèlgica, Països Baixos i Luxemburg.'],
+  ['Política', 'Quin país va acollir la Conferència de Pau de 1919 després de la Primera Guerra Mundial?', 'França', 'Bèlgica', 'Suïssa', 'Espanya', 'Es va celebrar al Palau de Versalles, prop de París.'],
+  ['Política', 'Quina institució europea redacta i aprova la legislació conjunta amb el Consell?', 'El Parlament Europeu', 'La Comissió Europea', 'El Tribunal de Justícia', 'El Banc Central Europeu', 'El Parlament Europeu té 705 diputats elegits directament.'],
+  ['Política', 'Quin país va ser el primer a abolir l\'esclavitud a Amèrica?', 'Haití', 'Brasil', 'Estats Units', 'Cuba', 'Haití va declarar la seua independència el 1804 després d\'una revolta d\'esclaus.']
+];   
   var ops = J.$('ops'), actual = null, respondida = false;
   var est = J.cargar(CLAVE) || { bien: 0, total: 0, vistas: [] };
-  // cuantas: opciones para escoger; tiempo: segundos para contestar (0 = sin prisa)
   var NIV = {
     facil: { cuantas: 2, tiempo: 0 },
     normal: { cuantas: 4, tiempo: 0 },
@@ -114,7 +110,7 @@
   var NV = NIV.normal, reloj = null, quedan = 0;
   function pararReloj() { if (reloj) { clearInterval(reloj); reloj = null; } J.$('reloj').innerHTML = ''; }
 
-  function info() { J.$('info').innerHTML = 'Aciertos: ' + est.bien + ' de ' + est.total; }
+  function info() { J.$('info').innerHTML = 'Encerts: ' + est.bien + ' de ' + est.total; }
   function nueva() {
     var libres = [];
     for (var k = 0; k < P.length; k++) if (est.vistas.indexOf(k) < 0) libres.push(k);
@@ -128,7 +124,7 @@
     var opciones = J.barajar([actual[2]].concat(malas));
     ops.innerHTML = '';
     pararReloj();
-    if (NV.tiempo) {   // Difícil: hay que contestar antes de que se acabe el tiempo
+    if (NV.tiempo) {
       quedan = NV.tiempo; J.$('reloj').innerHTML = quedan + ' s';
       reloj = setInterval(function () {
         quedan--; J.$('reloj').innerHTML = quedan + ' s';
@@ -141,7 +137,6 @@
       ops.appendChild(b);
     }
     info();
-    // la pregunta entra y las opciones suben una tras otra
     J.animar(J.$('preg'), 'entra');
     J.escalonar(ops.childNodes, 'sube', 90, 200);
   }
@@ -156,14 +151,14 @@
     var bs = ops.childNodes;
     for (var k = 0; k < bs.length; k++) if (bs[k].resp === actual[2]) bs[k].className = 'op bien';
     if (b && b.resp === actual[2]) {
-      est.bien++; J.fanfarria(); J.aviso('¡Correcto!');
+      est.bien++; J.fanfarria(); J.aviso('&iexcl;Correcte!');
       J.animar(b, 'salto'); var p = J.centro(b); J.chispas(p.x - 120, p.y, 8); J.chispas(p.x + 120, p.y, 8);
     }
     else if (b) {
       b.className = 'op mal'; J.tono(200, 0.2); J.animar(b, 'sacude');
-      for (k = 0; k < bs.length; k++) if (bs[k].resp === actual[2]) J.animar(bs[k], 'rebote', null, 350);   // la buena se asoma
+      for (k = 0; k < bs.length; k++) if (bs[k].resp === actual[2]) J.animar(bs[k], 'rebote', null, 350);
     }
-    else { J.tono(200, 0.2); J.aviso('Se acabó el tiempo'); }
+    else { J.tono(200, 0.2); J.aviso('S\'ha acabat el temps'); }
     J.$('dato').innerHTML = actual[6];
     J.animar(J.$('dato'), 'sube', null, 300);
     J.$('sig').style.display = 'inline-block';
@@ -173,11 +168,11 @@
 
   J.iniciarBarra();
   J.dificultad('preguntas', function (n) { NV = NIV[n]; nueva(); }, {
-    facil: 'Solo 2 respuestas para escoger.',
-    normal: '4 respuestas, sin prisa.',
-    dificil: '4 respuestas y 20 segundos para contestar.'
+    facil: 'Nom&eacute;s 2 respostes per a triar.',
+    normal: '4 respostes, sense pressa.',
+    dificil: '4 respostes i 20 segons per a respondre.'
   });
 })();
 </script>
 </body>
-</html>
+</html>   
