@@ -5,383 +5,190 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Memorama">
-<title>Memorama</title>
+<meta name="apple-mobile-web-app-title" content="Ordena">
+<link rel="apple-touch-icon" href="iconos/ordena.png">
+<title>Ordena les lletres</title>
 <link rel="stylesheet" href="comun.css">
 <style>
-  #mesa { position: absolute; }
-  .carta {
-    position: absolute; border-radius: 16px; overflow: hidden;
-    background: #3d5a36; border: 4px solid #fffaf0;
-    box-shadow: 0 3px 0 rgba(0,0,0,0.15);
-  }
-  .carta .dorso { position: absolute; left: 0; top: 0; right: 0; bottom: 0; text-align: center; color: #f4ecdd; }
-  .carta .cara { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; background-color: #fffaf0; background-position: center; background-size: cover; background-repeat: no-repeat; text-align: center; }
-  .carta.vista .cara { display: block; }
-  .carta.vista .dorso { display: none; }
-  .carta.lista { opacity: 0.75; border-color: #81b29a; }
-  .carta .dorso img { width: 52%; height: 52%; margin: 24% auto 0 auto; opacity: 0.9; }
-  .carta .cara img { width: 84%; height: 84%; margin: 8% auto 0 auto; }
-
-  #menu { position: absolute; left: 0; right: 0; top: 86px; bottom: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; text-align: center; padding: 10px 20px 30px 20px; display: none; }
-  #menu h2 { font-size: 30px; margin: 10px 0 16px 0; }
-  .niveles .btn { display: inline-block; width: 280px; margin: 0 8px 14px 8px; font-size: 24px; padding: 18px; }
-  #fotosCaja { max-width: 860px; margin: 18px auto 0 auto; background: #fffaf0; border: 3px solid #e3d5bc; border-radius: 22px; padding: 18px; }
-  #fotosCaja p { font-size: 20px; color: #7a6650; margin-bottom: 14px; line-height: 1.35; }
-  #subir { position: relative; overflow: hidden; display: inline-block; }
-  #subir input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; font-size: 200px; }
-  #miniaturas { margin-top: 16px; font-size: 0; }
-  .mini { display: inline-block; position: relative; width: 104px; height: 104px; margin: 8px; border-radius: 12px; background-color: #eee; background-position: center; background-size: cover; vertical-align: top; }
-  .mini .quitar { position: absolute; right: -10px; top: -10px; width: 40px; height: 40px; border-radius: 20px; background: #c0392b; color: #fff; font-size: 22px; line-height: 40px; text-align: center; font-weight: 700; }
-  #borrarTodas { margin-top: 12px; }
+  #dibujo { position: absolute; left: 0; right: 0; top: 96px; height: 130px; text-align: center; }
+  #dibujo img { height: 100%; width: auto; display: inline-block; }
+  #pista { position: absolute; left: 0; right: 0; top: 232px; text-align: center; font-size: 26px; color: #7a6650; }
+  .fila { position: absolute; left: 0; right: 0; text-align: center; font-size: 0; }
+  .ficha { display: inline-block; margin: 6px; border-radius: 14px; text-align: center; font-weight: 800; color: #3b2f22; vertical-align: top; }
+  #arriba .ficha { background: #fffaf0; border: 3px dashed #d8c7a6; }
+  #arriba .ficha.llena { background: #f6dc9a; border: 3px solid #d9a441; }
+  #abajo .ficha { background: #d9822b; color: #fff; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.15); }
+  #abajo .ficha.usada { visibility: hidden; }
+  #arriba.bien .ficha { background: #8fbf6a; border-color: #5f9a3e; color: #fff; }
+  #botones { position: absolute; left: 0; right: 0; text-align: center; }
+  #botones .btn { margin: 0 8px; }
 </style>
 </head>
 <body>
 <div id="barra">
   <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Memorama</div>
-  <div id="info">Troba les parelles</div>
+  <div id="titulo">Ordena les lletres</div>
+  <div id="info"></div>
 </div>
-<div id="mesa"></div>
-<div id="menu">
-  <h2 id="cuantas">Memorama</h2>
-  <div class="niveles">
-    <button class="btn" id="jugar">Jugar</button>
-  </div>
-  <div id="fotosCaja">
-    <h2>Les meues fotos</h2>
-    <p id="fotosTexto"></p>
-    <span id="subir" class="btn">&#128247; Afegir fotos<input id="archivo" type="file" accept="image/*" multiple></span>
-    <div id="miniaturas"></div>
-    <button id="borrarTodas" class="btn claro chico">Llevar totes les fotos</button>
-  </div>
-</div>
+<div id="dibujo"></div>
+<div id="pista"></div>
+<div class="fila" id="arriba"></div>
+<div class="fila" id="abajo"></div>
+<div id="botones"><button class="btn claro" id="borrar">&#8634; Quitar lletres</button><button class="btn claro" id="ayuda">&#128161; Ajuda</button><button class="btn claro" id="saltar">Una altra paraula &#8594;</button></div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
 <script src="comun.js"></script>
 <script>
 (function () {
   'use strict';
-  var CLAVE = 'abuela-memorama-v3';
-  var CLAVE_FOTOS = 'abuela-fotos-v1';
-  var MAX_FOTOS = 30;
-  var LADO_FOTO = 240;
-  var DIBUJOS = ['r-manzana', 'girasol', 'gato', 'perro', 'rosa', 'fresa', 'pez', 'tulipan', 'pajaro', 'r-sandia', 'cactus', 'tortuga'];
-
-  var mesa = J.$('mesa'), menu = J.$('menu');
-  var fotos = J.cargar(CLAVE_FOTOS) || [];
-  var cartas = [];
-  var pares = 8;
-  var abiertas = [];
-  var intentos = 0, encontradas = 0;
-  var bloqueado = false;
-  var els = [];
-
-  function guardar() {
-    if (cartas.length) J.guardar(CLAVE, { cartas: cartas, pares: pares, intentos: intentos, encontradas: encontradas });
+  var CLAVE = 'abuela-ordena-v1';
+  var LISTA = [
+    ['GAT', 'gato', 'Un animal de la casa'], ['GOS', 'perro', 'Un animal de la casa'], ['VACA', 'vaca', 'Dona llet'], ['PORC', 'cerdo', 'Animal de granja'],
+    ['GALLINA', 'gallina', 'Pon ous'], ['CONILL', 'conejo', 'Té orelles llargues'], ['RATOLI', 'raton', 'Li agrada el formatge'], ['OCCELL', 'pajaro', 'Canta a l\'arbre'],
+    ['TORTUGA', 'tortuga', 'Porta la seua casa a l\'esquena'], ['PEIX', 'pez', 'Viu a l\'aigua'], ['ABELLA', 'abeja', 'Fa mel'], ['CARAGOL', 'caracol', 'Camina molt a poc a poc'],
+    ['GRANOTA', 'rana', 'Pega bots i croqueja'], ['CATARINA', 'marieta', 'Roja amb punyets negres'], ['POMA', 'r-manzana', 'Una fruita de compte'], ['PLATAN', 'platano', 'Una fruita'],
+    ['RAIM', 'r-uva', 'Una fruita'], ['SANDIA', 'r-sandia', 'Una fruita'], ['MADUIXA', 'fresa', 'Una fruita'], ['LLima', 'r-limon', 'Una fruita acida'],
+    ['CIRERA', 'cereza', 'Una fruita'], ['PERA', 'r-pera', 'Una fruita'], ['PRESSEC', 'durazno', 'Una fruita'], ['TARONJA', 'r-naranja', 'Se fa suc amb ella'],
+    ['PINYA', 'pina', 'Fruita amb corona'], ['DACSA', 'elote', 'Es menja a la brasa'], ['TOMACA', 'jitomate', 'Va en la salsa'], ['FORMATGE', 'queso', 'Es fon en la pizza'],
+    ['PA', 'pan', 'Es compra al forn'], ['MEL', 'miel', 'La fan les abelles'], ['TASSA', 'taza', 'Per al cafè'], ['PASTIS', 'pastel', 'Per als aniversaris'],
+    ['GALETA', 'galleta', 'Dolç per al cafè'], ['DOLC', 'dulce', 'Dolç'], ['BOLET', 'hongo', 'Creix al bosc'], ['SOL', 'sol', 'Ix al matí'],
+    ['LLUNA', 'luna', 'Es veu per la nit'], ['ESTRELLA', 'estrella', 'Brilla al cel'], ['NUVOL', 'nube', 'Porta la pluja'], ['FLOR', 'flor', 'Creix al jardí'],
+    ['ARBRE', 'arbol', 'Dona ombra'], ['ROSA', 'rosa', 'Una flor amb espines'], ['GIRASOL', 'girasol', 'Una flor groga'], ['TULIPA', 'tulipan', 'Flor de molts colors'],
+    ['CACTUS', 'cactus', 'Té espines'], ['CASA', 'casa', 'On vivim'], ['COTXE', 'coche', 'Serveix per a viatjar'], ['CAMIO', 'camion', 'Porta càrrega'],
+    ['AVIO', 'avion', 'Vola pel cel'], ['VAIXELL', 'barco', 'Navega pel mar'], ['CLAU', 'llave', 'Obri la porta'], ['LLIBRE', 'libro', 'Per a llegir'],
+    ['DAU', 'dado', 'Té sis cares'], ['CARTA', 'sobre', 'Es enviat per correu'], ['REGAL', 'regalo', 'Es donat amb estima'], ['GLOBUS', 'globo', 'S\'infla'],
+    ['MUSICA', 'nota', 'S\'escolta i es ballada'], ['COR', 'corazon', 'Batega al pit'], ['SABATA', 'zapato', 'Es posat al peu'], ['VESTIT', 'vestido', 'Roba elegant'],
+    ['BARRET', 'sombrero', 'Protegeix del sol'], ['GUITARRA', 'guitarra', 'Instrumente de cordes'], ['TELEFON', 'telefono', 'Per a parlar a la família'], ['PARAIGUA', 'paraguas', 'Per a la pluja'],
+    ['CAMPANA', 'campana', 'Sona a l\'església']
+  ];
+  var arriba = J.$('arriba'), abajo = J.$('abajo');
+  var actual = null, letras = [], puestas = [], fin = false, ayudas = 0;
+  var marcador = J.cargar(CLAVE) || { hechas: 0, vistas: [] };
+  var NIV = {
+    facil: { min: 3, max: 5, regala: true, pista: true },
+    normal: { min: 3, max: 99, regala: false, pista: true },
+    dificil: { min: 6, max: 99, regala: false, pista: false }
+  };
+  var P = NIV.normal;
+  function sirve(w) { return w[0].length >= P.min && w[0].length <= P.max; }
+  function regalar() {
+    if (!P.regala) return;
+    for (var i = 0; i < letras.length; i++) if (letras[i] === actual[0].charAt(0)) { puestas[0] = i; return; }
   }
 
-  function mejorRejilla(n) {
-    var w = window.innerWidth, h = window.innerHeight - 90;
-    var mejor = null;
-    for (var cols = 2; cols <= n; cols++) {
-      if (n % cols) continue;
-      var filas = n / cols;
-      var lado = Math.min((w - 30) / cols, (h - 20) / filas);
-      if (!mejor || lado > mejor.lado) mejor = { cols: cols, filas: filas, lado: lado };
-    }
-    return mejor;
-  }
-
+  function tam() { var W = J.ancho(); return Math.min(84, Math.floor((W - 30) / Math.max(5, actual[0].length)) - 12); }
   function maquetar() {
-    if (!cartas.length) return;
-    var m = mejorRejilla(cartas.length);
-    var lado = Math.floor(m.lado);
-    var w = window.innerWidth, h = window.innerHeight - 90;
-    mesa.style.left = Math.floor((w - lado * m.cols) / 2) + 'px';
-    mesa.style.top = (90 + Math.floor((h - lado * m.filas) / 2)) + 'px';
-    for (var i = 0; i < els.length; i++) {
-      var f = Math.floor(i / m.cols), c = i % m.cols;
-      var el = els[i];
-      el.style.left = (c * lado + 5) + 'px';
-      el.style.top = (f * lado + 5) + 'px';
-      el.style.width = (lado - 10) + 'px';
-      el.style.height = (lado - 10) + 'px';
-    }
+    if (!actual) return;
+    var H = J.alto(), t = tam(), y = 290;
+    var esp = Math.max(0, (H - 290 - 2 * (t + 12) - 80) / 3);
+    arriba.style.top = (y + esp * 0.6) + 'px';
+    abajo.style.top = (y + esp * 1.6 + t + 12) + 'px';
+    J.$('botones').style.top = (y + esp * 2.4 + 2 * (t + 12) + 10) + 'px';
+    var fs = arriba.childNodes.length ? [].slice.call(arriba.childNodes).concat([].slice.call(abajo.childNodes)) : [];
+    for (var k = 0; k < fs.length; k++) { fs[k].style.width = fs[k].style.height = fs[k].style.lineHeight = t + 'px'; fs[k].style.fontSize = Math.floor(t * 0.6) + 'px'; }
+    var d = Math.min(130, Math.floor(H / 6));
+    J.$('dibujo').style.height = d + 'px';
   }
-
-  function dibujar() {
-    mesa.innerHTML = '';
-    els = [];
-    for (var i = 0; i < cartas.length; i++) {
-      var el = document.createElement('div');
-      el.className = 'carta' + (cartas[i].lista ? ' vista lista' : '');
-      var dorso = document.createElement('div');
-      dorso.className = 'dorso';
-      dorso.innerHTML = J.dibujo('estrella');
-      var cara = document.createElement('div');
-      cara.className = 'cara';
-      if (cartas[i].foto) cara.style.backgroundImage = 'url(' + cartas[i].v + ')';
-      else cara.innerHTML = J.dibujo(cartas[i].v);
-      el.appendChild(dorso); el.appendChild(cara);
-      el.indice = i;
-      mesa.appendChild(el);
-      els.push(el);
-    }
-    maquetar();
-    pintarDatos();
-    repartir();
-  }
-  function repartir() {
-    var r = mesa.getBoundingClientRect(), dx = window.innerWidth / 2 - r.left, dy = window.innerHeight + 40 - r.top;
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i], x = parseInt(el.style.left, 10) + el.offsetWidth / 2, y = parseInt(el.style.top, 10) + el.offsetHeight / 2;
-      J.volarDesde(el, Math.round(dx - x), Math.round(dy - y), 60 + i * 45, 520, (i % 2 ? 1 : -1) * (10 + J.azar(20)));
-    }
-    bloqueado = true;
-    setTimeout(function () { bloqueado = false; }, 60 + els.length * 45 + 300);
-  }
-
-  function voltear(i, aLaCara, retraso) {
-    var el = els[i];
-    J.voltear(el, function () { el.className = aLaCara ? 'carta vista' : 'carta'; }, retraso);
-  }
-
-  function pintarDatos() {
-    J.$('titulo').innerHTML = encontradas + ' de ' + pares + ' parelles';
-    J.$('info').innerHTML = 'Intents: ' + intentos;
-  }
-
-  function tocar(i) {
-    if (bloqueado || i === undefined) return;
-    var c = cartas[i];
-    if (c.lista || abiertas.indexOf(i) >= 0) return;
-    voltear(i, true);
-    J.tono(520, 0.08);
-    abiertas.push(i);
-    if (abiertas.length < 2) return;
-    intentos++;
-    var a = abiertas[0], b = abiertas[1];
-    if (cartas[a].v === cartas[b].v) {
-      cartas[a].lista = cartas[b].lista = true;
-      encontradas++;
-      abiertas = [];
-      setTimeout(function () {
-        J.animar(els[a], 'salto'); J.animar(els[b], 'salto', null, 90);
-        var pa = J.centro(els[a]), pb = J.centro(els[b]);
-        J.chispas(pa.x, pa.y, 8); J.chispas(pb.x, pb.y, 8);
-        J.puntos('&iexcl;Parella!', (pa.x + pb.x) / 2, Math.min(pa.y, pb.y) - 30, '#3d5a36');
-        J.tono(660, 0.15); setTimeout(function () { J.tono(880, 0.2); }, 110);
-        setTimeout(function () { els[a].className = 'carta vista lista'; els[b].className = 'carta vista lista'; }, 750);
-      }, 480);
-      pintarDatos(); guardar();
-      if (encontradas === pares) {
-        J.borrar(CLAVE);
-        setTimeout(function () {
-          J.dialogo('&iexcl;Has guanyat! 🎉', 'Has trobat totes les parelles en ' + intentos + ' intents.',
-            [{ texto: 'Jugar una altra vegada', accion: mostrarMenu }]);
-        }, 1300);
-      }
-    } else {
-      bloqueado = true;
-      pintarDatos(); guardar();
-      setTimeout(function () { J.animar(els[a], 'sacude'); J.animar(els[b], 'sacude'); }, 650);
-      setTimeout(function () {
-        voltear(a, false); voltear(b, false, 80);
-        setTimeout(function () { abiertas = []; bloqueado = false; }, 550);
-      }, 1350);
-    }
-  }
-
-  function empezar(n) {
-    pares = n;
-    var elegidas = [];
-    var mezcla = J.barajar(fotos.slice());
-    var i;
-    for (i = 0; i < mezcla.length && elegidas.length < n; i++) elegidas.push({ v: mezcla[i], foto: true });
-    var dib = J.barajar(DIBUJOS.slice());
-    for (i = 0; elegidas.length < n; i++) elegidas.push({ v: dib[i], foto: false });
-    var lista = [];
-    for (i = 0; i < n; i++) {
-      lista.push({ v: elegidas[i].v, foto: elegidas[i].foto, lista: false });
-      lista.push({ v: elegidas[i].v, foto: elegidas[i].foto, lista: false });
-    }
-    cartas = J.barajar(lista);
-    intentos = 0; encontradas = 0; abiertas = [];
-    menu.style.display = 'none';
-    mesa.style.display = 'block';
-    dibujar(); guardar();
-  }
-
-  function mostrarMenu() {
-    cartas = []; mesa.innerHTML = ''; els = [];
-    mesa.style.display = 'none';
-    J.$('titulo').innerHTML = 'Memorama';
-    J.$('info').innerHTML = 'Troba les parelles';
-    menu.style.display = 'block';
-    pintarFotos();
-  }
-
-  function pintarFotos() {
-    var cont = J.$('miniaturas');
-    cont.innerHTML = '';
-    for (var i = 0; i < fotos.length; i++) {
+  function pintar() {
+    arriba.innerHTML = ''; abajo.innerHTML = '';
+    var palabra = actual[0];
+    for (var k = 0; k < palabra.length; k++) {
       var d = document.createElement('div');
-      d.className = 'mini';
-      d.style.backgroundImage = 'url(' + fotos[i] + ')';
-      var x = document.createElement('div');
-      x.className = 'quitar';
-      x.innerHTML = '✕';
-      x.indice = i;
-      x.onclick = function () { fotos.splice(this.indice, 1); guardarFotos(); pintarFotos(); };
-      d.appendChild(x);
-      cont.appendChild(d);
+      d.className = 'ficha' + (puestas[k] !== undefined ? ' llena' : '');
+      d.innerHTML = puestas[k] !== undefined ? letras[puestas[k]] : '';
+      d.hueco = k;
+      arriba.appendChild(d);
     }
-    J.$('fotosTexto').innerHTML = fotos.length
-      ? 'Tens ' + fotos.length + ' foto' + (fotos.length === 1 ? '' : 's') + '. Si en falten per al joc, es completen amb dibuixos.'
-      : 'Afegeix fotos de la família i apareixeran en les cartes. De moment es juga amb dibuixos.';
-    J.$('borrarTodas').style.display = fotos.length ? 'inline-block' : 'none';
+    for (k = 0; k < letras.length; k++) {
+      var e = document.createElement('div');
+      var usada = puestas.indexOf(k) >= 0;
+      e.className = 'ficha' + (usada ? ' usada' : '');
+      e.innerHTML = letras[k]; e.idx = k;
+      abajo.appendChild(e);
+    }
+    J.$('info').innerHTML = 'Paraules formades: ' + marcador.hechas;
+    maquetar();
+  }
+  function nueva() {
+    var opciones = [];
+    for (var k = 0; k < LISTA.length; k++) if (sirve(LISTA[k]) && marcador.vistas.indexOf(LISTA[k][0]) < 0) opciones.push(LISTA[k]);
+    if (!opciones.length) {
+      for (k = 0; k < LISTA.length; k++) if (sirve(LISTA[k])) { var v = marcador.vistas.indexOf(LISTA[k][0]); if (v >= 0) marcador.vistas.splice(v, 1); opciones.push(LISTA[k]); }
+    }
+    actual = J.uno(opciones);
+    letras = actual[0].split('');
+    do { J.barajar(letras); } while (letras.join('') === actual[0] && letras.length > 1);
+    puestas = []; fin = false; ayudas = 0; regalar();
+    arriba.className = 'fila';
+    J.$('dibujo').innerHTML = J.dibujo(actual[1], 'x');
+    J.$('pista').innerHTML = P.pista ? actual[2] : '';
+    pintar();
+    J.animar(J.$('dibujo'), 'aparece');
+    J.escalonar(abajo.childNodes, 'sube', 60, 200);
+  }
+  function primerHueco() { for (var k = 0; k < actual[0].length; k++) if (puestas[k] === undefined) return k; return -1; }
+  function revisar() {
+    if (primerHueco() >= 0) return;
+    var arm = ''; for (var k = 0; k < puestas.length; k++) arm += letras[puestas[k]];
+    if (arm === actual[0]) {
+      fin = true; arriba.className = 'fila bien';
+      marcador.hechas++; marcador.vistas.push(actual[0]); J.guardar(CLAVE, marcador);
+      J.fanfarria(); J.aviso('&iexcl;Molt be!');
+      for (k = 0; k < arriba.childNodes.length; k++) J.animar(arriba.childNodes[k], 'salto', null, k * 70);
+      var pa = J.centro(arriba); J.chispas(pa.x, pa.y, 12);
+      setTimeout(nueva, 1600);
+    } else {
+      J.tono(200, 0.15); J.aviso('Casi&hellip; revisa l\'ordre'); J.animar(arriba, 'sacude');
+    }
   }
 
-  function guardarFotos() {
-    try { localStorage.setItem(CLAVE_FOTOS, JSON.stringify(fotos)); return true; }
-    catch (e) { return false; }
-  }
-
-  var giraSolo = false;
-  (function () {
-    var im = new Image();
-    im.onload = function () { giraSolo = im.width === 1; };
-    im.src = 'data:image/jpeg;base64,/9j/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAAQACAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAGxsbGxsbLxsbL0IvLy9CWUJCQkJZcFlZWVlZcIhwcHBwcHCIiIiIiIiIiKOjo6Ojo76+vr6+1dXV1dXV1dXV1f/bAEMBISMjNjI2XTIyXd+XfJff39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3//dAAQAAf/aAAwDAQACEQMRAD8AoUUUVynvn//Z';
-  })();
-
-  function orientacionExif(buf) {
-    var v = new DataView(buf);
-    if (v.byteLength < 4 || v.getUint16(0) !== 0xFFD8) return 1;
-    var i = 2;
-    while (i + 4 < v.byteLength) {
-      var marca = v.getUint16(i);
-      var largo = v.getUint16(i + 2);
-      if (marca === 0xFFE1 && i + 10 < v.byteLength && v.getUint32(i + 4) === 0x45786966) {
-        var t = i + 10;
-        var le = v.getUint16(t) === 0x4949;
-        var ifd = t + v.getUint32(t + 4, le);
-        if (ifd + 2 > v.byteLength) return 1;
-        var n = v.getUint16(ifd, le);
-        for (var k = 0; k < n; k++) {
-          var e = ifd + 2 + k * 12;
-          if (e + 12 > v.byteLength) break;
-          if (v.getUint16(e, le) === 0x0112) return v.getUint16(e + 8, le);
+  J.toque(abajo, function (x, y, obj) {
+    var e = J.subir(obj, 'idx', abajo);
+    if (!e || fin || puestas.indexOf(e.idx) >= 0) return;
+    var h = primerHueco(); if (h < 0) return;
+    puestas[h] = e.idx; J.tono(560, 0.05, 'triangle');
+    var de = e.getBoundingClientRect();
+    pintar();
+    var hu = arriba.childNodes[h], a = hu.getBoundingClientRect();
+    J.volarDesde(hu, Math.round(de.left - a.left), Math.round(de.top - a.top), 0, 320);
+    revisar();
+  });
+  J.toque(arriba, function (x, y, obj) {
+    var e = J.subir(obj, 'hueco', arriba);
+    if (!e || fin || puestas[e.hueco] === undefined) return;
+    puestas[e.hueco] = undefined; J.tono(400, 0.05);
+    pintar();
+  });
+  J.$('borrar').onclick = function () { if (fin) return; puestas = []; regalar(); pintar(); };
+  J.$('saltar').onclick = function () { nueva(); };
+  J.$('ayuda').onclick = function () {
+    if (fin) return;
+    var palabra = actual[0];
+    for (var k = 0; k < palabra.length; k++) {
+      if (puestas[k] !== undefined && letras[puestas[k]] === palabra.charAt(k)) continue;
+      if (puestas[k] !== undefined) puestas[k] = undefined;
+      for (var i = 0; i < letras.length; i++) {
+        if (letras[i] === palabra.charAt(k) && puestas.indexOf(i) < 0) {
+          puestas[k] = i; break;
         }
-        return 1;
       }
-      if ((marca & 0xFF00) !== 0xFF00 || marca === 0xFFDA) break;
-      i += 2 + largo;
-    }
-    return 1;
-  }
-
-  function reducir(img, orient) {
-    var w = img.width, h = img.height;
-    var lado = Math.min(w, h);
-    var sx = (w - lado) / 2, sy = (h - lado) / 2;
-    var L = LADO_FOTO;
-    var cv = document.createElement('canvas');
-    cv.width = L; cv.height = L;
-    var c = cv.getContext('2d');
-    if (!giraSolo) {
-      switch (orient) {
-        case 2: c.transform(-1, 0, 0, 1, L, 0); break;
-        case 3: c.transform(-1, 0, 0, -1, L, L); break;
-        case 4: c.transform(1, 0, 0, -1, 0, L); break;
-        case 5: c.transform(0, 1, 1, 0, 0, 0); break;
-        case 6: c.transform(0, 1, -1, 0, L, 0); break;
-        case 7: c.transform(0, -1, -1, 0, L, L); break;
-        case 8: c.transform(0, -1, 1, 0, 0, L); break;
-      }
-    }
-    c.drawImage(img, sx, sy, lado, lado, 0, 0, L, L);
-    return cv.toDataURL('image/jpeg', 0.72);
-  }
-
-  function procesar(lista, i, agregadas) {
-    if (i >= lista.length || fotos.length >= MAX_FOTOS) {
-      pintarFotos();
-      if (fotos.length >= MAX_FOTOS) J.aviso('Màxim ' + MAX_FOTOS + ' fotos');
-      else if (agregadas) J.aviso('&iexcl;Llist! +' + agregadas);
-      return;
-    }
-    var archivo = lista[i];
-    J.$('fotosTexto').innerHTML = 'Preparant la foto ' + (i + 1) + ' de ' + lista.length + '&hellip;';
-    var URLx = window.URL || window.webkitURL;
-    var lector = new FileReader();
-    lector.onload = function () {
-      var orient = 1;
-      try { orient = orientacionExif(lector.result); } catch (e) {}
-      var url = URLx.createObjectURL(archivo);
-      var img = new Image();
-      img.onload = function () {
-        var ok = true;
-        try {
-          fotos.push(reducir(img, orient));
-          if (!guardarFotos()) { fotos.pop(); ok = false; }
-        } catch (e) { ok = false; }
-        URLx.revokeObjectURL(url);
-        img = null;
-        if (!ok) {
-          pintarFotos();
-          J.dialogo('Ja no hi caben més fotos', 'L\'iPad ja no té espai per a guardar-ne més. Elimina algunes per a afegir-ne d\'altres.', [{ texto: 'Entés' }]);
-          return;
+      if (puestas[k] === undefined) {
+        for (i = 0; i < letras.length; i++) if (letras[i] === palabra.charAt(k)) {
+          var j = puestas.indexOf(i); if (j >= 0) puestas[j] = undefined; puestas[k] = i; break;
         }
-        setTimeout(function () { procesar(lista, i + 1, agregadas + 1); }, 30);
-      };
-      img.onerror = function () { URLx.revokeObjectURL(url); procesar(lista, i + 1, agregadas); };
-      img.src = url;
-    };
-    lector.onerror = function () { procesar(lista, i + 1, agregadas); };
-    lector.readAsArrayBuffer(archivo.slice ? archivo.slice(0, 131072) : archivo);
-  }
-
-  J.$('archivo').onchange = function () {
-    var lista = [];
-    for (var i = 0; i < this.files.length; i++) lista.push(this.files[i]);
-    this.value = '';
-    if (lista.length) procesar(lista, 0, 0);
-  };
-  J.$('borrarTodas').onclick = function () {
-    J.dialogo('&iquest;Llevar totes les fotos?', 'Només es lleven del joc. Les fotos de l\'iPad no es toquen.', [
-      { texto: 'Sí, llevar', accion: function () { fotos = []; guardarFotos(); pintarFotos(); } },
-      { texto: 'No', claro: true }]);
+      }
+      break;
+    }
+    pintar(); revisar();
   };
 
-  var PARES = { facil: 6, normal: 8, dificil: 10 }, dif = 'normal';
-  J.$('jugar').onclick = function () { empezar(PARES[dif]); };
-
-  function cartaDe(t) { while (t && t !== mesa && t.indice === undefined) t = t.parentNode; return t && t.indice; }
-  mesa.addEventListener('touchstart', function (e) { e.preventDefault(); tocar(cartaDe(e.target)); }, false);
-  mesa.addEventListener('mousedown', function (e) { tocar(cartaDe(e.target)); }, false);
-
-  J.iniciarBarra(guardar);
-  menu.addEventListener('touchmove', function (e) { e.stopPropagation(); }, false);
+  J.iniciarBarra();
   J.alRedimensionar(maquetar);
-
-  var primera = true;
-  J.dificultad('memorama', function (n) {
-    dif = n;
-    J.$('cuantas').innerHTML = (PARES[n] * 2) + ' cartes';
-    var g = primera ? J.cargar(CLAVE) : null;
-    if (g && g.cartas && g.cartas.length && g.pares === PARES[n]) {
-      cartas = g.cartas; pares = g.pares; intentos = g.intentos; encontradas = g.encontradas;
-      menu.style.display = 'none'; mesa.style.display = 'block';
-      dibujar();
-    } else if (primera) mostrarMenu();
-    else empezar(PARES[n]);
-    primera = false;
-  }, {
-    facil: '12 cartes (6 parelles).',
-    normal: '16 cartes (8 parelles).',
-    dificil: '20 cartes (10 parelles).'
+  J.dificultad('ordena', function (n) { P = NIV[n]; nueva(); }, {
+    facil: 'Paraules curtes i et regala la primera lletra.',
+    normal: 'Qualsevol paraula, amb dibuix i pista.',
+    dificil: 'Paraules llargues, només amb el dibuix.'
   });
 })();
 </script>
