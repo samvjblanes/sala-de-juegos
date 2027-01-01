@@ -249,7 +249,7 @@ var J = (function () {
         })(NIVELES[i]);
       }
       if (cambiando) bs.push({ texto: 'Seguir igual', claro: true });
-      dialogo('&iquest;Que; tan difícil?', cambiando ? 'Si canvies el nivell, el joc comença de nou.' : 'El pots canviar quan vulgues amb el botó; de dalt.', bs);
+      dialogo('&iquest;Que tan difícil és?', cambiando ? 'Si canvies el nivell, el joc comença de nou.' : 'El pots canviar quan vulgues amb el botó de dalt.', bs);
       // esta ventana es más alta que las demás: se centra según lo que mide de verdad
       var caja = $('caja');
       caja.style.marginTop = -Math.min(Math.round(caja.offsetHeight / 2), Math.round(alto() / 2) - 10) + 'px';
