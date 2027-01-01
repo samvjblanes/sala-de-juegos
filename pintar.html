@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -20,10 +20,10 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
   <div id="titulo">Pintar</div>
-  <div id="info">Dibuja con el dedo</div>
+  <div id="info">Dibuixa amb el dit</div>
 </div>
 <canvas id="lienzo"></canvas>
 <div id="paleta"></div>
@@ -38,7 +38,6 @@
   var SELLOS = ['flor', 'estrella', 'corazon', 'gato', 'arbol', 'casa', 'sol'];
   var IMGS = {};
   for (var q = 0; q < SELLOS.length; q++) { IMGS[SELLOS[q]] = new Image(); IMGS[SELLOS[q]].src = J.img(SELLOS[q]); }
-  // herramientas: grosor chico/grande, sellos, borrar todo
   var lienzo = J.$('lienzo'), ctx = lienzo.getContext('2d'), paleta = J.$('paleta');
   var color = COLORES[1], grosor = 10, sello = null, dibujando = false, ultX = 0, ultY = 0, LW = 0, LH = 0;
 
@@ -70,7 +69,6 @@
     }
     var altoPal = 2 * (t + 18);
     paleta.style.top = (H - altoPal - 6) + 'px';
-    // conservar el dibujo al cambiar de tamaño
     var antes = LW ? lienzo.toDataURL() : J.cargar(CLAVE);
     LW = W - 30; LH = H - 90 - altoPal - 16;
     lienzo.width = LW; lienzo.height = LH;
@@ -88,7 +86,6 @@
   function inicio(p) {
     if (sello) {
       var tam = 90, im = IMGS[sello], r = lienzo.getBoundingClientRect();
-      // el sello sale con un estirón encima de la hoja y al final se queda pegado en el dibujo
       var vista = document.createElement('img');
       vista.src = im.src; vista.alt = '';
       vista.style.cssText = 'position:absolute;pointer-events:none;z-index:40;width:' + tam + 'px;height:' + tam + 'px;left:' + Math.round(r.left + p[0] - tam / 2) + 'px;top:' + Math.round(r.top + p[1] - tam / 2) + 'px';
@@ -129,8 +126,8 @@
     else if (h.grosor) { grosor = h.grosor; sello = null; }
     else if (h.sello) sello = h.sello;
     else if (h.limpiar) {
-      J.dialogo('¿Borrar el dibujo?', 'Se borra todo y queda la hoja en blanco.', [
-        { texto: 'Sí, borrar', accion: function () { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, LW, LH); J.borrar(CLAVE); } },
+      J.dialogo('&iquest;Borrar el dibuix?', 'Es borra tot i queda la fulla en blanc.', [
+        { texto: 'S&iacute;, borrar', accion: function () { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, LW, LH); J.borrar(CLAVE); } },
         { texto: 'No', claro: true }]);
       return;
     }
@@ -143,4 +140,4 @@
 })();
 </script>
 </body>
-</html>
+</html>   
