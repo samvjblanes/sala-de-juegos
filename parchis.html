@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" manifest="tiendita.appcache">
+<html lang="ca" manifest="tiendita.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Parch&iacute;s">
+<meta name="apple-mobile-web-app-title" content="Parx&iacute;s">
 <link rel="apple-touch-icon" href="iconos/parchis.png">
-<title>Parch&iacute;s</title>
+<title>Parx&iacute;s</title>
 <link rel="stylesheet" href="comun.css">
 <style>
   #cv { position: absolute; border-radius: 14px; box-shadow: 0 6px 0 rgba(0,0,0,0.15); }
@@ -28,19 +28,19 @@
 </head>
 <body>
 <div id="barra">
-  <button id="volver" class="btn claro">&#8592; Inicio</button>
+  <button id="volver" class="btn claro">&#8592; Inici</button>
   <button id="sonido" class="btn claro"></button>
-  <div id="titulo">Parch&iacute;s</div>
-  <div id="info">T&uacute; juegas con las rojas</div>
+  <div id="titulo">Parx&iacute;s</div>
+  <div id="info">Tu jugues amb les roges</div>
 </div>
 <canvas id="cv"></canvas>
 <div id="panel">
   <div id="pa"><canvas id="dado"></canvas><br>
-  <button id="tirar" class="btn naranja">Tirar el dado</button></div>
+  <button id="tirar" class="btn naranja">Tirar el da</button></div>
   <div id="pb"><div id="msg"></div>
   <div id="marcador"></div>
-  <button id="nueva" class="btn claro chico">Nueva partida</button>
-  <button id="reglas" class="btn claro chico">Reglas</button></div>
+  <button id="nueva" class="btn claro chico">Nova partida</button>
+  <button id="reglas" class="btn claro chico">Regles</button></div>
 </div>
 <div id="aviso"></div>
 <div id="capa"><div id="caja"><h2 id="ctitulo"></h2><p id="ctexto"></p><div id="cbotones"></div></div></div>
@@ -49,25 +49,23 @@
 (function () {
   'use strict';
   var CLAVE = 'abuela-parchis-v1';
-  // azar: cuánto se distrae la compu; listo: cuánto le importa comer, cuidarse y llegar
   var NIV = {
     facil: { azar: 70, listo: 0.5 },
     normal: { azar: 5, listo: 1 },
     dificil: { azar: 1, listo: 1.4 }
   };
-  var P = NIV.normal, CLAVE_N = CLAVE;   // Normal guarda la partida donde siempre; los otros niveles aparte
+  var P = NIV.normal, CLAVE_N = CLAVE;
   function claveDe(n) { return n === 'normal' ? CLAVE : CLAVE + '-' + n; }
   var COL = [
     { nom: 'roja', fondo: '#c8553d', claro: '#f4d6cc', oscuro: '#8e3424' },
-    { nom: 'verde', fondo: '#5f9b4c', claro: '#d6e8cd', oscuro: '#3c6a2f' },
-    { nom: 'amarilla', fondo: '#e3b23c', claro: '#f8e8bd', oscuro: '#a37a17' },
-    { nom: 'azul', fondo: '#4b7bb5', claro: '#d0def0', oscuro: '#2f5482' }
+    { nom: 'verda', fondo: '#5f9b4c', claro: '#d6e8cd', oscuro: '#3c6a2f' },
+    { nom: 'groga', fondo: '#e3b23c', claro: '#f8e8bd', oscuro: '#a37a17' },
+    { nom: 'blava', fondo: '#4b7bb5', claro: '#d0def0', oscuro: '#2f5482' }
   ];
   var SALIDA = [0, 13, 26, 39];
   var SEGURO = { 0: 1, 8: 1, 13: 1, 21: 1, 26: 1, 34: 1, 39: 1, 47: 1 };
-  var META = 56;          // 0..50 camino, 51..55 pasillo de color, 56 meta
+  var META = 56;
 
-  // Camino común de 52 casillas, como [fila, columna] en un tablero de 15x15.
   var CAM = [];
   function tramo(f0, c0, df, dc, n) { for (var i = 0; i < n; i++) CAM.push([f0 + df * i, c0 + dc * i]); }
   tramo(6, 1, 0, 1, 5); tramo(5, 6, -1, 0, 6); tramo(0, 7, 0, 0, 1); tramo(0, 8, 1, 0, 6);
@@ -78,16 +76,15 @@
     PASILLO[0].push([7, 1 + q]); PASILLO[1].push([1 + q, 7]);
     PASILLO[2].push([7, 13 - q]); PASILLO[3].push([13 - q, 7]);
   }
-  var BASE = [[0, 0], [0, 9], [9, 9], [9, 0]];             // esquina [fila, col] de cada casa
+  var BASE = [[0, 0], [0, 9], [9, 9], [9, 0]];
   var METAXY = [[6.45, 7.5], [7.5, 6.45], [8.55, 7.5], [7.5, 8.55]];
 
   var cv = J.$('cv'), ctx = cv.getContext('2d'), dcv = J.$('dado'), dctx = dcv.getContext('2d');
   var lado = 600, u = 40, dpr = window.devicePixelRatio || 1, dlado = 120;
-  var est = null;            // { jug:[colores], f:[[4 fichas] x4], t:indice en jug }
-  var fase = 'nada';         // 'tirar', 'girando', 'elegir', 'moviendo', 'compu', 'fin'
+  var est = null;
+  var fase = 'nada';
   var valor = 5, legales = [], parpadeo = true, timerParp = null;
 
-  /* ---------------- reglas ---------------- */
   function absoluta(j, p) { return (SALIDA[j] + p) % 52; }
   function movidas(j, v) {
     var r = [], f = est.f[j], yaSalida = false;
@@ -144,7 +141,6 @@
     return el;
   }
 
-  /* ---------------- dibujo ---------------- */
   function rect(f, c, color) {
     ctx.fillStyle = color; ctx.fillRect(c * u, f * u, u, u);
     ctx.strokeStyle = '#cdb994'; ctx.lineWidth = 1; ctx.strokeRect(c * u + 0.5, f * u + 0.5, u - 1, u - 1);
@@ -160,7 +156,7 @@
   function tablero() {
     var i, k;
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, 15 * u, 15 * u);
-    for (k = 0; k < 4; k++) {          // casas
+    for (k = 0; k < 4; k++) {
       var bf = BASE[k][0], bc = BASE[k][1];
       ctx.fillStyle = COL[k].fondo; ctx.fillRect(bc * u, bf * u, 6 * u, 6 * u);
       ctx.fillStyle = '#fffaf0'; ctx.fillRect((bc + 0.8) * u, (bf + 0.8) * u, 4.4 * u, 4.4 * u);
@@ -178,7 +174,6 @@
       if (SEGURO[i]) estrella((CAM[i][1] + 0.5) * u, (CAM[i][0] + 0.5) * u, u * 0.36, i % 13 === 0 ? 'rgba(255,255,255,0.75)' : '#d9c493');
     }
     for (k = 0; k < 4; k++) for (i = 0; i < 5; i++) rect(PASILLO[k][i][0], PASILLO[k][i][1], COL[k].fondo);
-    // centro: cuatro triángulos
     var cx = 7.5 * u, cy = 7.5 * u, a = 6 * u, b = 9 * u;
     var tri = [[[a, a], [a, b]], [[a, a], [b, a]], [[b, a], [b, b]], [[a, b], [b, b]]];
     for (k = 0; k < 4; k++) {
@@ -215,7 +210,7 @@
     for (var n = 0; n < legales.length; n++) if (legales[n].i === i) return true;
     return false;
   }
-  function posiciones() {     // dónde se dibuja cada ficha, con fichas juntas un poco separadas
+  function posiciones() {
     var lista = [], grupos = {}, n, j, i;
     for (n = 0; n < est.jug.length; n++) {
       j = est.jug[n];
@@ -270,13 +265,12 @@
     for (var n = 0; n < est.jug.length; n++) {
       var j = est.jug[n], m = 0;
       for (var i = 0; i < 4; i++) if (est.f[j][i] === META) m++;
-      h += '<span class="pt" style="background:' + COL[j].fondo + '"></span>' + (j === 0 ? 'T&uacute;' : 'Compu ' + COL[j].nom) + ': <b>' + m + '</b> de 4 en la meta<br>';
+      h += '<span class="pt" style="background:' + COL[j].fondo + '"></span>' + (j === 0 ? 'Tu' : 'Compu ' + COL[j].nom) + ': <b>' + m + '</b> de 4 a la meta<br>';
     }
     J.$('marcador').innerHTML = h;
   }
   function msg(t) { J.$('msg').innerHTML = t; }
 
-  /* ---------------- acomodo ---------------- */
   function maquetar() {
     var W = J.ancho(), H = J.alto(), horiz = W > H + 60, pan = J.$('panel');
     lado = horiz ? Math.min(H - 104, W - 330) : Math.min(W - 24, H - 84 - 240);
@@ -298,7 +292,6 @@
     dado(valor); pintar();
   }
 
-  /* ---------------- turnos ---------------- */
   function boton(on) { J.$('tirar').className = 'btn naranja' + (on ? '' : ' apagado'); }
   function turno() {
     var j = est.jug[est.t];
@@ -306,12 +299,12 @@
     dado(valor);
     if (j === 0) {
       fase = 'tirar'; boton(true);
-      J.$('info').innerHTML = 'Te toca';
-      msg('Toca el dado para tirar');
+      J.$('info').innerHTML = 'Et toca';
+      msg('Toca el dau per a tirar');
       J.guardar(CLAVE_N, est);
     } else {
       fase = 'compu'; boton(false);
-      J.$('info').innerHTML = 'Turno de la compu ' + COL[j].nom;
+      J.$('info').innerHTML = 'Torn de la compu ' + COL[j].nom;
       msg('Tira la compu ' + COL[j].nom + '&hellip;');
       setTimeout(tirar, 700);
     }
@@ -322,7 +315,7 @@
     var compu = fase === 'compu';
     fase = 'girando'; boton(false);
     var vueltas = 0;
-    J.animar(dcv, 'gira');   // el dado da una vuelta mientras cambia de número
+    J.animar(dcv, 'gira');
     var t = setInterval(function () {
       valor = 1 + J.azar(6); dado(valor); J.tono(300 + J.azar(400), 0.04, 'square');
       if (++vueltas >= 8) { clearInterval(t); J.animar(dcv, 'rebote'); salio(compu); }
@@ -335,20 +328,19 @@
       if (!compu) {
         var enCasa = 0;
         for (var i = 0; i < 4; i++) if (est.f[j][i] < 0) enCasa++;
-        msg('Sacaste ' + v + '. ' + (enCasa && v !== 5 ? 'Necesitas un 5 para sacar ficha.' : 'No puedes mover.'));
-      } else msg('La compu ' + COL[j].nom + ' sac&oacute; ' + v + ' y no puede mover.');
+        msg('Has tirat ' + v + '. ' + (enCasa && v !== 5 ? 'Necessites un 5 per a traure fitxa.' : 'No pots moure.'));
+      } else msg('La compu ' + COL[j].nom + ' ha tirat ' + v + ' i no pot moure.');
       setTimeout(function () { siguiente(v === 6); }, 1500);
       return;
     }
     if (compu) {
-      msg('La compu ' + COL[j].nom + ' sac&oacute; ' + v);
+      msg('La compu ' + COL[j].nom + ' ha tirat ' + v);
       setTimeout(function () { mover(j, elegirCompu(j, legales), v); }, 650);
       return;
     }
-    // si solo hay una opción (o todas son sacar ficha), se mueve sola
-    if (legales.length === 1) { msg('Sacaste ' + v); fase = 'moviendo'; setTimeout(function () { mover(j, legales[0], v); }, 500); return; }
+    if (legales.length === 1) { msg('Has tirat ' + v); fase = 'moviendo'; setTimeout(function () { mover(j, legales[0], v); }, 500); return; }
     fase = 'elegir';
-    msg('Sacaste <b>' + v + '</b>.<br>Toca la ficha que quieres mover.');
+    msg('Has tirat <b>' + v + '</b>.<br>Toca la fitxa que vols moure.');
     pintar();
   }
   function mover(j, m, v) {
@@ -366,16 +358,16 @@
               var po = est.f[o][i];
               if (po >= 0 && po <= 50 && absoluta(o, po) === a) {
                 est.f[o][i] = -1; extra = true;
-                txt = j === 0 ? '¡Te comiste una ficha!' : (o === 0 ? '¡Te comieron una ficha!' : '¡Se comieron una ficha!');
+                txt = j === 0 ? 'T\'has menjat una fitxa!' : (o === 0 ? 'T\'han menjat una fitxa!' : 'S\'han menjat una fitxa!');
               }
             }
           }
         }
       }
-      if (txt) { J.aviso(txt); if (j === 0) J.fanfarria(); else if (txt.indexOf('Te comieron') === 0) J.triste(); }
-      if (txt || m.hasta === META) festejo(j, m.i, j === 0 ? (m.hasta === META ? '&iexcl;Meta!' : '&iexcl;&Ntilde;am!') : '');
+      if (txt) { J.aviso(txt); if (j === 0) J.fanfarria(); else if (txt.indexOf('T\'han menjat') === 0) J.triste(); }
+      if (txt || m.hasta === META) festejo(j, m.i, j === 0 ? (m.hasta === META ? '&iexcl;Meta!' : '&iexcl;Nyam!') : '');
       if (m.hasta === META) {
-        extra = true; if (!txt) J.aviso(j === 0 ? '¡Ficha en la meta!' : 'Ficha a la meta');
+        extra = true; if (!txt) J.aviso(j === 0 ? 'Fitxa a la meta!' : 'Fitxa a la meta');
         J.tono(880, 0.2);
         var todas = true;
         for (var n = 0; n < 4; n++) if (est.f[j][n] !== META) todas = false;
@@ -390,7 +382,6 @@
       if (p >= m.hasta) { clearInterval(t); fin(); }
     }, 170);
   }
-  // chispas (y un letrero flotante) sobre la ficha que acaba de comer o de llegar a la meta
   function festejo(j, i, texto) {
     var l = posiciones(), r = cv.getBoundingClientRect();
     for (var n = 0; n < l.length; n++) if (l[n].j === j && l[n].i === i) {
@@ -403,22 +394,21 @@
   function siguiente(otraVez) {
     var j = est.jug[est.t];
     if (otraVez) {
-      if (j === 0) J.aviso('¡Tira otra vez!');
+      if (j === 0) J.aviso('Tira una altra vegada!');
     } else est.t = (est.t + 1) % est.jug.length;
     turno();
   }
   function ganar(j) {
     fase = 'fin'; boton(false); J.borrar(CLAVE_N);
-    if (j === 0) J.dialogo('¡Ganaste! 🎉', 'Metiste tus 4 fichas en la meta.', [{ texto: 'Otra partida', accion: preguntar }]);
-    else { J.triste(); J.dialogo('Gan&oacute; la compu ' + COL[j].nom, 'La pr&oacute;xima ser&aacute;.', [{ texto: 'Otra partida', accion: preguntar }]); }
+    if (j === 0) J.dialogo('&iexcl;Has guanyat! 🎉', 'Has posat les teues 4 fitxes a la meta.', [{ texto: 'Una altra partida', accion: preguntar }]);
+    else { J.triste(); J.dialogo('Ha guanyat la compu ' + COL[j].nom, 'La pr&ograve;xima ser&agrave;.', [{ texto: 'Una altra partida', accion: preguntar }]); }
   }
 
-  /* ---------------- toques ---------------- */
   function tocarDado() { if (fase === 'tirar') { J.$('tirar').className += ' apretado'; tirar(); } }
   J.$('tirar').onclick = tocarDado;
   J.toque(dcv, tocarDado);
   J.toque(cv, function (x, y) {
-    if (fase === 'tirar') { J.aviso('Primero tira el dado'); return; }
+    if (fase === 'tirar') { J.aviso('Primer tira el dau'); return; }
     if (fase !== 'elegir') return;
     var r = cv.getBoundingClientRect(), cx = (x - r.left) / u, cy = (y - r.top) / u;
     var l = posiciones(), mejor = null, dmin = 1e9;
@@ -427,7 +417,7 @@
       var d = (l[n].x - cx) * (l[n].x - cx) + (l[n].y - cy) * (l[n].y - cy);
       if (d < dmin) { dmin = d; mejor = l[n]; }
     }
-    if (!mejor || dmin > 1.0) { J.aviso('Toca una ficha que brille'); return; }
+    if (!mejor || dmin > 1.0) { J.aviso('Toca una fitxa que brille'); return; }
     for (n = 0; n < legales.length; n++) if (legales[n].i === mejor.i) { mover(0, legales[n], valor); return; }
   });
 
@@ -439,16 +429,16 @@
   }
   function preguntar() {
     fase = 'nada';
-    J.dialogo('Parch&iacute;s', '&iquest;Contra cu&aacute;ntas compus quieres jugar?<br>T&uacute; tienes las fichas rojas.', [
+    J.dialogo('Parx&iacute;s', '&iquest;Contra quantes compus vols jugar?<br>Tu tens les fitxes roges.', [
       { texto: '1', accion: function () { empezar(1); } },
       { texto: '2', accion: function () { empezar(2); } },
       { texto: '3', accion: function () { empezar(3); } }
     ]);
   }
   function reglas(alCerrar) {
-    J.dialogo('C&oacute;mo se juega', 'Saca un <b>5</b> para sacar una ficha de tu casa. Con <b>6</b> tiras otra vez. ' +
-      'Si caes donde hay otra ficha, te la comes y vuelve a su casa (en las estrellas no se come). ' +
-      'Gana quien mete primero sus 4 fichas al centro.', [{ texto: 'Entendido', accion: alCerrar }]);
+    J.dialogo('Com es juga', 'Trau un <b>5</b> per a traure una fitxa de la teua casella. Amb <b>6</b> tires una altra vegada. ' +
+      'Si caus on hi ha una altra fitxa, t\'en menjes una i torna a la seua casella (a les estrelles no es menja). ' +
+      'Guanya qui posa primer les seues 4 fitxes al centre.', [{ texto: 'Entés', accion: alCerrar }]);
   }
   J.$('reglas').onclick = function () {
     var antes = fase; fase = 'nada';
@@ -457,8 +447,8 @@
   J.$('nueva').onclick = function () {
     if (fase === 'moviendo' || fase === 'girando' || fase === 'compu') return;
     var antes = fase; fase = 'nada';
-    J.dialogo('&iquest;Empezar otra?', 'Se pierde esta partida.', [
-      { texto: 'S&iacute;, otra', accion: function () { J.borrar(CLAVE_N); preguntar(); } },
+    J.dialogo('&iquest;Començar una altra?', 'Es perd esta partida.', [
+      { texto: 'S&iacute;, una altra', accion: function () { J.borrar(CLAVE_N); preguntar(); } },
       { texto: 'No, seguir', claro: true, accion: function () { fase = antes; } }
     ]);
   };
@@ -473,7 +463,6 @@
   var primera = true;
   J.dificultad('parchis', function (n) {
     if (!primera) {
-      // al cambiar de nivel se empieza de nuevo; se recarga para cortar las animaciones a medias
       J.borrar(claveDe(n)); fase = 'nada'; window.location.reload(); return;
     }
     primera = false;
@@ -483,11 +472,11 @@
     else preguntar();
     maquetar();
   }, {
-    facil: 'Las compus se distraen y casi no te comen.',
-    normal: 'Las compus comen cuando pueden.',
-    dificil: 'Las compus comen y cuidan mucho sus fichas.'
+    facil: 'Les compus es distrauen i casi no et mengen.',
+    normal: 'Les compus mengen quan poden.',
+    dificil: 'Les compus mengen i cuiden molt les seues fitxes.'
   });
 })();
 </script>
 </body>
-</html>
+</html>   
